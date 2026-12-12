@@ -1,18 +1,18 @@
 {
-  "siteTitle": "Raja Shivchhatrapati Arts and Commerce College, Mahagaon",
-  "siteSlogan": "Sarsenapati Prataprao Gujar Shikshan Sanstha, Kanadewadi",
+  "siteTitle": "RSC Mahagaon",
+  "siteSlogan": "Raja Shivchhatrapati Arts and Commerce College, Mahagaon",
   "logoUrl": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797052146521.webp",
   "faviconUrl": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797052157502.webp",
-  "instituteName": "",
-  "university": "",
-  "ranking": "",
-  "phone": "",
-  "phone2": "",
-  "email": "",
+  "instituteName": "Sarsenapati Prataprao Gujar Shikshan Sanstha, Kanadewadi",
+  "university": "Shivaji University Kolhapur",
+  "ranking": "NAAC Accredited ‘C’ Grade (1.68 CGPA)",
+  "phone": "9146564412",
+  "phone2": "9146564412",
+  "email": "rsccollegemahagaon@gmail.com",
   "mapLink": "",
-  "address": "",
-  "fb": "",
-  "yt": "",
+  "address": "Raja Shiv Chhtrapati College, Mahagaon\nTal.- Gadhinglaj, Dist.- Kolhapur\nMsharadhtra",
+  "fb": "fb.com",
+  "yt": "yt.com",
   "insta": "",
   "xLink": "",
   "linkedin": "",
@@ -21,8 +21,48 @@
       "name": "Home",
       "slug": "index",
       "subMenus": []
+    },
+    {
+      "name": "About",
+      "slug": "#",
+      "subMenus": [
+        {
+          "name": "About College",
+          "slug": "#"
+        },
+        {
+          "name": "Vision & Mission",
+          "slug": "#"
+        },
+        {
+          "name": "President’s Message",
+          "slug": "#"
+        },
+        {
+          "name": "Principal’s Desk",
+          "slug": "#"
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "slug": "#",
+      "subMenus": []
     }
   ],
-  "footers": [],
-  "updated_at": 1797052172
+  "footers": [
+    {
+      "name": "Shivaji University",
+      "slug": "http://www.unishivaji.ac.in/"
+    },
+    {
+      "name": "UGC India",
+      "slug": "https://ugc.ac.in/"
+    },
+    {
+      "name": "ANTI-RAGGING",
+      "slug": "http://www.antiragging.in/"
+    }
+  ],
+  "updated_at": 1797052913
 }
