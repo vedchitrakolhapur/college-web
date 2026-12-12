@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>College Web Admin Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+  <style>
+    :root { --primary: #0f172a; --secondary: #3b82f6; --bg: #f1f5f9; --text: #334155; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); margin: 0; padding: 0; color: var(--text); }
+
+    /* Login Screen */
+    #loginScreen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .login-box { background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); width: 100%; max-width: 380px; }
+    .login-box h2 { margin-top: 0; text-align: center; color: var(--primary); font-size: 22px; }
+
+    /* Main App */
+    #appScreen { display: none; }
+    .header { background: var(--primary); color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); flex-wrap: wrap; gap: 10px; }
+    .header h2 { margin: 0; font-size: 20px; font-weight: 600; }
+    .header-actions { display: flex; gap: 10px; }
+    .container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+
+    .tab-container { display: flex; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 20px; border-radius: 8px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .tab-btn { flex: 1; text-align: center; padding: 14px 16px; font-weight: 600; cursor: pointer; color: #64748b; transition: 0.2s; border-bottom: 3px solid transparent; font-size: 14px; }
+    .tab-btn.active { color: var(--secondary); border-bottom: 3px solid var(--secondary); background: #eff6ff; }
+
+    .btn { background: var(--secondary); color: white; border: none; padding: 9px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 7px; font-family: 'Poppins', sans-serif; }
+    .btn-success { background: #10b981; }
+    .btn-danger { background: #ef4444; padding: 7px 11px; font-size: 13px; }
+    .btn-outline { background: transparent; border: 1px solid var(--secondary); color: var(--secondary); }
+    .btn-pdf { background: #dc2626; color: white; padding: 8px 12px; font-size: 13px; }
+    .btn:hover:not(:disabled) { opacity: 0.92; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .section-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .section-title { font-size: 17px; color: var(--primary); margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #475569; font-size: 13.5px; }
+    input[type="text"], input[type="password"], input[type="url"], input[type="number"], input[type="date"], textarea, select {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-family: 'Poppins', sans-serif;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
+
+    /* Image Upload Box + Delete Icon */
+    .img-upload-box { border: 2px dashed #cbd5e1; padding: 18px; text-align: center; cursor: pointer; background: #f8fafc; border-radius: 8px; position: relative; transition: 0.2s; }
+    .img-upload-box:hover { border-color: var(--secondary); background: #eff6ff; }
+    .img-preview-wrap { position: relative; display: none; margin-top: 8px; }
+    .img-preview { max-width: 100%; max-height: 150px; border-radius: 6px; display: block; object-fit: cover; border: 1px solid #cbd5e1; }
+    .img-del-btn {
+      position: absolute; top: -9px; right: -9px; width: 24px; height: 24px;
+      background: #ef4444; color: white; border: 2px solid white; border-radius: 50%;
+      font-size: 14px; font-weight: bold; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.25); z-index: 5;
+    }
+    .mini-thumb-wrap { position: relative; width: 52px; height: 52px; display: none; flex-shrink: 0; }
+    .mini-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; }
+
+    /* Tables & Modals */
+    .table-responsive { overflow-x: auto; background: white; border-radius: 8px; border: 1px solid #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { background: #f8fafc; font-weight: 600; color: var(--primary); }
+
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 16px; backdrop-filter: blur(4px); }
+    .modal-content { background: white; width: 100%; max-width: 850px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; max-height: 92vh; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); }
+    .modal-header { background: var(--primary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-close { background: none; border: none; color: white; font-size: 26px; cursor: pointer; }
+    .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+    .quill-container { height: 280px; background: white; font-family: 'Poppins', sans-serif; font-size: 14px; }
+
+    /* Drag & Drop Boxes (Menu & Sidebar) */
+    .menu-item-box, .widget-card {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--secondary);
+      border-radius: 8px; padding: 12px; margin-bottom: 12px;
+    }
+    .drag-handle { color: #64748b; cursor: grab; padding: 4px 6px; font-size: 16px; }
+    .drag-handle:active { cursor: grabbing; }
+    .sub-menu-container, .widget-links-list { margin-left: 26px; margin-top: 10px; padding-left: 14px; border-left: 2px dashed #cbd5e1; min-height: 8px; }
+    .sub-menu-box, .widget-link-row { background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .widget-badge { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 12px; background: #dbeafe; color: #1d4ed8; }
+
+    .pagination-container { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 15px; padding: 10px; }
+    #loader { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.9); z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; font-size: 16px; color: var(--primary); font-weight: 600; }
+    .spinner { border: 4px solid #e2e8f0; border-top: 4px solid var(--secondary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 10px; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    #toastMsg { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 11px 24px; border-radius: 30px; font-weight: 600; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.15); transition: 0.3s; z-index: 4000; font-size: 14px; }
+    #toastMsg.error { background: #ef4444; }
+    #toastMsg.show { bottom: 28px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+    @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div><div id="loader-text">Loading...</div></div>
+<div id="toastMsg">Success!</div>
+
+<!-- ==================== LOGIN SCREEN ==================== -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h2><i class="fas fa-university"></i> College Web Admin</h2>
+    <div class="form-group">
+      <label>Admin Password</label>
+      <input type="password" id="adminPassInput" placeholder="Enter Admin Password..." onkeydown="if(event.key==='Enter') login()">
+    </div>
+    <button class="btn btn-success" style="width:100%; justify-content:center; padding:11px;" onclick="login()">
+      <i class="fas fa-sign-in-alt"></i> Login
+    </button>
+    <p id="loginErr" style="color:#ef4444; font-size:13px; text-align:center; margin-top:10px;"></p>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="appScreen">
+  <div class="header">
+    <h2><i class="fas fa-university"></i> College Web Admin</h2>
+    <div class="header-actions">
+      <button class="btn btn-outline" style="color:white; border-color:rgba(255,255,255,0.4);" onclick="loadAllData()"><i class="fas fa-sync"></i> Refresh</button>
+      <button class="btn btn-danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="tab-container">
+      <div id="tabNews" class="tab-btn active" onclick="switchTab('news')"><i class="fas fa-bullhorn"></i> News & Notices</div>
+      <div id="tabHome" class="tab-btn" onclick="switchTab('home')"><i class="fas fa-home"></i> Homepage</div>
+      <div id="tabPages" class="tab-btn" onclick="switchTab('pages')"><i class="fas fa-file-alt"></i> Custom Pages</div>
+      <div id="tabSidebar" class="tab-btn" onclick="switchTab('sidebar')"><i class="fas fa-columns"></i> Sidebar Widgets</div>
+      <div id="tabSettings" class="tab-btn" onclick="switchTab('settings')"><i class="fas fa-cogs"></i> Settings</div>
+    </div>
+
+    <!-- 1. NEWS & NOTICES TAB -->
+    <div id="sectionNews">
+      <div class="section-card">
+        <div class="section-title">
+          <span><i class="fas fa-bullhorn"></i> News, Events & Notices</span>
+          <button class="btn btn-success" onclick="openNewsModal()"><i class="fas fa-plus"></i> Add News / Notice</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Date</th><th>Title</th><th>Category</th><th>PDF</th><th>Actions</th></tr></thead>
+            <tbody id="newsTableBody"></tbody>
+          </table>
+          <div id="newsPagination" class="pagination-container"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-title"><i class="fas fa-window-restore"></i> Homepage Popup</h3>
+        <div class="form-group" style="background:#eff6ff; padding:10px 14px; border-radius:6px; display:flex; align-items:center; gap:10px;">
+          <input type="checkbox" id="popupActive" style="width:18px; height:18px;">
+          <label for="popupActive" style="margin:0; cursor:pointer;">Enable Popup on Homepage</label>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>Popup Title</label><input type="text" id="popupTitle" placeholder="e.g. Admission Open 2026-27"></div>
+          <div class="form-group"><label>Read More Link / Slug (Optional)</label><input type="text" id="popupLink" placeholder="e.g. admission or https://..."></div>
+        </div>
+        <div class="form-group"><label>Popup Description</label><textarea id="popupDesc" rows="2" placeholder="Short details..."></textarea></div>
+        <div class="form-group">
+          <label>Popup Image</label>
+          <div class="img-upload-box" onclick="document.getElementById('popupImgUpload').click()">
+            <p id="txt_popupImgPreview" style="margin:0;"><i class="fas fa-image"></i> Click to Upload Popup Image</p>
+            <div class="img-preview-wrap" id="wrap_popupImgPreview">
+              <img id="popupImgPreview" class="img-preview" src="">
+              <button type="button" class="img-del-btn" onclick="clearImage('popupImgUrl', 'popupImgPreview', event)">&times;</button>
+            </div>
+          </div>
+          <input type="file" id="popupImgUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'popupImgPreview', 'popupImgUrl')">
+          <input type="hidden" id="popupImgUrl">
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-title"><i class="fab fa-youtube"></i> Homepage Video Gallery</h3>
+        <div id="videoContainer"></div>
+        <button class="btn btn-outline" style="margin-top:8px;" onclick="addVideoInput()"><i class="fas fa-plus"></i> Add YouTube Video</button>
+      </div>
+
+      <button class="btn btn-success" style="width:100%; justify-content:center; padding:14px; font-size:15px;" onclick="saveHomepageData()">
+        <i class="fas fa-save"></i> Save Popup & Videos
+      </button>
+    </div>
+
+    <!-- 2. HOMEPAGE TAB -->
+    <div id="sectionHome" style="display:none;">
+      <div class="section-card">
+        <h3 class="section-title"><i class="fas fa-images"></i> 1. Hero Slider</h3>
+        <div id="sliderContainer"></div>
+        <button class="btn btn-outline" style="margin-top:8px;" onclick="addSliderImage()"><i class="fas fa-plus"></i> Add Slider Image</button>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-title"><i class="fas fa-chart-bar"></i> 2. At a Glance (Stats)</h3>
+        <div id="statsContainer"></div>
+        <button class="btn btn-outline" style="margin-bottom:15px;" onclick="addStatInput()"><i class="fas fa-plus"></i> Add Stat</button>
+        <div class="form-group"><label>Brief College Info</label><textarea id="statDescription" rows="3"></textarea></div>
+        <div class="form-group"><label>Read More Link (Slug)</label><input type="text" id="statReadMoreLink" placeholder="e.g. about-us"></div>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-title"><i class="fas fa-user-tie"></i> 3. Leadership Desks</h3>
+        <div class="grid-2">
+          <div style="background:#f8fafc; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+            <label style="color:var(--primary); font-size:15px;">Principal's Desk</label>
+            <div class="form-group">
+              <div class="img-upload-box" onclick="document.getElementById('imgPrincipalUpload').click()">
+                <p id="txt_previewPrincipal" style="margin:0;"><i class="fas fa-camera"></i> Upload Photo</p>
+                <div class="img-preview-wrap" id="wrap_previewPrincipal">
+                  <img id="previewPrincipal" class="img-preview" src="">
+                  <button type="button" class="img-del-btn" onclick="clearImage('urlPrincipal', 'previewPrincipal', event)">&times;</button>
+                </div>
+              </div>
+              <input type="file" id="imgPrincipalUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'previewPrincipal', 'urlPrincipal')">
+              <input type="hidden" id="urlPrincipal">
+            </div>
+            <div class="form-group"><label>Name</label><input type="text" id="namePrincipal"></div>
+            <div class="form-group"><label>Message</label><textarea id="msgPrincipal" rows="4"></textarea></div>
+          </div>
+
+          <div style="background:#f8fafc; padding:15px; border-radius:8px; border:1px solid #e2e8f0;">
+            <label style="color:var(--primary); font-size:15px;">President's Desk</label>
+            <div class="form-group">
+              <div class="img-upload-box" onclick="document.getElementById('imgPresidentUpload').click()">
+                <p id="txt_previewPresident" style="margin:0;"><i class="fas fa-camera"></i> Upload Photo</p>
+                <div class="img-preview-wrap" id="wrap_previewPresident">
+                  <img id="previewPresident" class="img-preview" src="">
+                  <button type="button" class="img-del-btn" onclick="clearImage('urlPresident', 'previewPresident', event)">&times;</button>
+                </div>
+              </div>
+              <input type="file" id="imgPresidentUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'previewPresident', 'urlPresident')">
+              <input type="hidden" id="urlPresident">
+            </div>
+            <div class="form-group"><label>Name</label><input type="text" id="namePresident"></div>
+            <div class="form-group"><label>Message</label><textarea id="msgPresident" rows="4"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-success" style="width:100%; justify-content:center; padding:14px; font-size:15px;" onclick="saveHomepageData()">
+        <i class="fas fa-save"></i> Save & Publish Homepage
+      </button>
+    </div>
+
+    <!-- 3. CUSTOM PAGES TAB -->
+    <div id="sectionPages" style="display:none;">
+      <div class="section-card">
+        <div class="section-title">
+          <span><i class="fas fa-file-alt"></i> Manage Custom Pages (Clean URLs)</span>
+          <button class="btn btn-success" onclick="openPageModal()"><i class="fas fa-plus"></i> Add New Page</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Page Title</th><th>Clean URL</th><th>Actions</th></tr></thead>
+            <tbody id="pagesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. SIDEBAR WIDGETS TAB (NEW) -->
+    <div id="sectionSidebar" style="display:none;">
+      <div class="section-card">
+        <div class="section-title">
+          <span><i class="fas fa-columns"></i> Desktop Sidebar Widgets (Drag & Drop)</span>
+          <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; font-size:14px;">
+            <input type="checkbox" id="sidebarEnabled" checked style="width:18px; height:18px;"> Enable Sidebar
+          </label>
+        </div>
+        <p style="font-size:13px; color:#64748b; margin-top:0;">WordPress विजेट्सप्रमाणे विभाग जोडा आणि ड्रॅग करून क्रम बदला.</p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+          <button class="btn btn-outline" onclick="addSidebarWidget('link_list')"><i class="fas fa-list"></i> + Link List Widget</button>
+          <button class="btn btn-outline" onclick="addSidebarWidget('text')"><i class="fas fa-align-left"></i> + Text / Notice Widget</button>
+          <button class="btn btn-outline" onclick="addSidebarWidget('image')"><i class="fas fa-image"></i> + Image / Banner Widget</button>
+        </div>
+
+        <div id="sidebarWidgetsContainer" style="min-height:60px; padding:10px; background:#f1f5f9; border-radius:8px; border:1px dashed #cbd5e1;"></div>
+
+        <button class="btn btn-success" style="width:100%; justify-content:center; padding:14px; font-size:15px; margin-top:20px;" onclick="saveSidebarData()">
+          <i class="fas fa-save"></i> Save Sidebar Widgets
+        </button>
+      </div>
+    </div>
+
+    <!-- 5. SETTINGS TAB -->
+    <div id="sectionSettings" style="display:none;">
+      <div class="section-card">
+        <h3 class="section-title"><i class="fas fa-globe"></i> Global Settings</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Site Title (College Name)</label><input type="text" id="siteTitle"></div>
+          <div class="form-group"><label>Site Slogan</label><input type="text" id="siteSlogan"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>College Logo</label>
+            <div class="img-upload-box" onclick="document.getElementById('logoUpload').click()">
+              <p id="txt_logoPreview" style="margin:0;"><i class="fas fa-upload"></i> Upload Logo</p>
+              <div class="img-preview-wrap" id="wrap_logoPreview">
+                <img id="logoPreview" class="img-preview" src="">
+                <button type="button" class="img-del-btn" onclick="clearImage('logoUrl', 'logoPreview', event)">&times;</button>
+              </div>
+            </div>
+            <input type="file" id="logoUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'logoPreview', 'logoUrl')">
+            <input type="hidden" id="logoUrl">
+          </div>
+
+          <div class="form-group">
+            <label>Favicon (Browser Icon)</label>
+            <div class="img-upload-box" onclick="document.getElementById('faviconUpload').click()">
+              <p id="txt_faviconPreview" style="margin:0;"><i class="fas fa-upload"></i> Upload Favicon</p>
+              <div class="img-preview-wrap" id="wrap_faviconPreview">
+                <img id="faviconPreview" class="img-preview" src="">
+                <button type="button" class="img-del-btn" onclick="clearImage('faviconUrl', 'faviconPreview', event)">&times;</button>
+              </div>
+            </div>
+            <input type="file" id="faviconUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'faviconPreview', 'faviconUrl')">
+            <input type="hidden" id="faviconUrl">
+          </div>
+        </div>
+
+        <h4 style="margin-top:25px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">Institute Details</h4>
+        <div class="grid-2">
+          <div class="form-group"><label>Institute / Society Name</label><input type="text" id="setInstituteName"></div>
+          <div class="form-group"><label>University Name</label><input type="text" id="setUniversity"></div>
+          <div class="form-group"><label>Ranking & NAAC Grade</label><input type="text" id="setRanking"></div>
+          <div class="form-group"><label>Phone Number</label><input type="text" id="setPhone"></div>
+          <div class="form-group"><label>Alternate Phone</label><input type="text" id="setPhone2"></div>
+          <div class="form-group"><label>Email Address</label><input type="text" id="setEmail"></div>
+        </div>
+        <div class="form-group"><label>Google Map Link</label><input type="url" id="setMap"></div>
+        <div class="form-group"><label>Full Address</label><textarea id="setAddress" rows="2"></textarea></div>
+
+        <h4 style="margin-top:25px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">Social Media Links</h4>
+        <div class="grid-3">
+          <div class="form-group"><label>Facebook</label><input type="url" id="setFb"></div>
+          <div class="form-group"><label>YouTube</label><input type="url" id="setYt"></div>
+          <div class="form-group"><label>Instagram</label><input type="url" id="setInsta"></div>
+          <div class="form-group"><label>X (Twitter)</label><input type="url" id="setXlink"></div>
+          <div class="form-group"><label>LinkedIn</label><input type="url" id="setLinkedin"></div>
+        </div>
+
+        <h4 style="margin-top:25px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">Main Menu Builder (Drag & Drop)</h4>
+        <div id="menuContainer" style="min-height:50px; padding:10px; background:#f1f5f9; border-radius:8px; border:1px dashed #cbd5e1;"></div>
+        <button class="btn btn-outline" style="margin-top:10px;" onclick="addMainMenuItem()"><i class="fas fa-plus"></i> Add Main Menu</button>
+
+        <h4 style="margin-top:25px; border-bottom:1px solid #e2e8f0; padding-bottom:5px;">Footer Links</h4>
+        <div id="footerLinksContainer"></div>
+        <button class="btn btn-outline" style="margin-top:10px;" onclick="addFooterLink()"><i class="fas fa-plus"></i> Add Footer Link</button>
+
+        <button class="btn btn-success" style="width:100%; justify-content:center; padding:14px; font-size:15px; margin-top:25px;" onclick="saveGlobalSettings()">
+          <i class="fas fa-save"></i> Save All Settings
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE MODAL ==================== -->
+<div id="pageModal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="margin:0;"><i class="fas fa-edit"></i> Add / Edit Custom Page</h3>
+      <button class="modal-close" onclick="closePageModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="form-group"><label>Page Title</label><input type="text" id="pageTitle" onkeyup="if(!document.getElementById('pageSlug').readOnly) generateSlug('pageTitle', 'pageSlug')"></div>
+        <div class="form-group"><label>Clean URL Slug (e.g. naac, about-us)</label><input type="text" id="pageSlug"></div>
+      </div>
+      <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="pageShowSidebar" checked style="width:17px; height:17px;">
+        <label for="pageShowSidebar" style="margin:0; cursor:pointer;">Show Desktop Sidebar on this Page</label>
+      </div>
+      <div class="form-group"><label>Page Content</label><div id="quillEditorPage" class="quill-container"></div></div>
+
+      <hr style="border:1px solid #e2e8f0; margin:22px 0;">
+
+      <!-- 1. Tables -->
+      <div class="section-card" style="box-shadow:none; border:1px solid #e2e8f0; padding:14px;">
+        <h4 style="margin-top:0; color:var(--primary);"><i class="fas fa-table"></i> Tables</h4>
+        <div id="tablesContainer"></div>
+        <button class="btn btn-outline" onclick="addNewTableSection()"><i class="fas fa-plus"></i> Add Table Section</button>
+      </div>
+
+      <!-- 2. Important Links / PDFs -->
+      <div class="section-card" style="box-shadow:none; border:1px solid #e2e8f0; padding:14px;">
+        <h4 style="margin-top:0; color:var(--primary);"><i class="fas fa-link"></i> Important Links / NAAC PDFs</h4>
+        <div class="form-group"><label>Section Title</label><input type="text" id="linksSectionTitle" placeholder="e.g. NAAC Documents / Downloads"></div>
+        <div id="pageLinksContainer"></div>
+        <button class="btn btn-outline" onclick="addPageLink()"><i class="fas fa-plus"></i> Add Link / PDF</button>
+      </div>
+
+      <!-- 3. FAQs -->
+      <div class="section-card" style="box-shadow:none; border:1px solid #e2e8f0; padding:14px;">
+        <h4 style="margin-top:0; color:var(--primary);"><i class="fas fa-question-circle"></i> FAQs / Accordions</h4>
+        <div class="form-group"><label>Section Title</label><input type="text" id="faqsSectionTitle" placeholder="e.g. FAQs / Departments"></div>
+        <div id="pageFaqsContainer"></div>
+        <button class="btn btn-outline" onclick="addPageFaq()"><i class="fas fa-plus"></i> Add FAQ</button>
+      </div>
+
+      <div style="text-align:right; margin-top:20px;">
+        <button class="btn" style="background:#64748b;" onclick="closePageModal()">Cancel</button>
+        <button class="btn btn-success" onclick="saveCustomPage()"><i class="fas fa-save"></i> Save Page</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NEWS MODAL ==================== -->
+<div id="newsModal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="margin:0;"><i class="fas fa-bullhorn"></i> Add / Edit News or Notice</h3>
+      <button class="modal-close" onclick="closeNewsModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="newsSlug">
+      <div class="grid-2">
+        <div class="form-group"><label>Title</label><input type="text" id="newsTitle"></div>
+        <div class="form-group"><label>Date</label><input type="date" id="newsDate"></div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="newsCategory"><option value="Notice">Notice</option><option value="Event">Event</option><option value="News">News</option></select>
+        </div>
+        <div class="form-group"><label>External Link (Optional)</label><input type="url" id="newsLink" placeholder="https://..."></div>
+      </div>
+
+      <!-- PDF Upload for Notice -->
+      <div class="form-group" style="background:#fef2f2; border:1px dashed #fca5a5; padding:12px; border-radius:8px;">
+        <label style="color:#991b1b;"><i class="fas fa-file-pdf"></i> Attach PDF Notice / Circular (Optional)</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="url" id="newsPdfUrl" placeholder="Upload PDF or paste URL..." style="flex:1;">
+          <button type="button" class="btn btn-pdf" onclick="triggerPdfUpload('newsPdfUrl')"><i class="fas fa-upload"></i> Upload PDF</button>
+          <button type="button" class="btn btn-danger" onclick="document.getElementById('newsPdfUrl').value=''" title="Clear PDF"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Thumbnail Image (Optional)</label>
+        <div class="img-upload-box" onclick="document.getElementById('newsImgUpload').click()">
+          <p id="txt_newsImgPreview" style="margin:0;"><i class="fas fa-image"></i> Click to Upload Thumbnail</p>
+          <div class="img-preview-wrap" id="wrap_newsImgPreview">
+            <img id="newsImgPreview" class="img-preview" src="">
+            <button type="button" class="img-del-btn" onclick="clearImage('newsThumbUrl', 'newsImgPreview', event)">&times;</button>
+          </div>
+        </div>
+        <input type="file" id="newsImgUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'newsImgPreview', 'newsThumbUrl')">
+        <input type="hidden" id="newsThumbUrl">
+      </div>
+
+      <div class="form-group"><label>Detailed Description</label><div id="quillEditorNews" class="quill-container"></div></div>
+      <div style="text-align:right; margin-top:20px;">
+        <button class="btn" style="background:#64748b;" onclick="closeNewsModal()">Cancel</button>
+        <button class="btn btn-success" onclick="saveNewsData()"><i class="fas fa-paper-plane"></i> Publish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="globalPdfInput" accept="application/pdf" style="display:none;">
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+
+<script>
+  /* ================= CONFIGURATION (तुमच्या Worker ची लिंक येथे टाका) ================= */
+  const WORKER_URL = "https://misty-limit-a96b.vedchitragroups.workers.dev";
+  /* ==================================================================================== */
+
+  let ADMIN_TOKEN = sessionStorage.getItem("college_admin_key") || "";
+  let pageEditor, newsEditor;
+  let globalPagesIndex = [];
+  let globalNewsData = [];
+  let pageTablesData = [];
+  let currentPage = 1;
+  const itemsPerPage = 15;
+  let pdfTargetInputEl = null;
+
+  window.onload = function() {
+    const toolbar = [
+      ['bold', 'italic', 'underline'], [{ header: [2, 3, false] }],
+      [{ list: 'ordered' }, { list: 'bullet' }], ['link', 'image'], ['clean']
+    ];
+    pageEditor = new Quill('#quillEditorPage', { theme: 'snow', modules: { toolbar } });
+    newsEditor = new Quill('#quillEditorNews', { theme: 'snow', modules: { toolbar } });
+    pageEditor.getModule('toolbar').addHandler('image', () => selectQuillImage(pageEditor));
+    newsEditor.getModule('toolbar').addHandler('image', () => selectQuillImage(newsEditor));
+
+    // Global PDF File Input Handler
+    document.getElementById("globalPdfInput").addEventListener("change", async function(e) {
+      const file = e.target.files[0];
+      if (!file || !pdfTargetInputEl) return;
+      if (file.size > 15 * 1024 * 1024) return showToast("PDF 15MB पेक्षा लहान असावी!", true);
+      showLoader("Uploading PDF...");
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const res = await apiPost("/api/upload-pdf", { pdfBase64: ev.target.result, fileName: file.name });
+          pdfTargetInputEl.value = res.url;
+          showToast("PDF अपलोड झाली!");
+        } catch (err) { showToast("PDF Error: " + err.message, true); }
+        hideLoader();
+        e.target.value = "";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    if (ADMIN_TOKEN) verifyAndStart(ADMIN_TOKEN);
+  };
+
+  /* ================= AUTH & API HELPERS ================= */
+  async function login() {
+    const pass = document.getElementById("adminPassInput").value.trim();
+    if (!pass) return;
+    await verifyAndStart(pass);
+  }
+
+  async function verifyAndStart(pass) {
+    showLoader("Verifying Login...");
+    try {
+      const res = await fetch(`${WORKER_URL}/api/verify`, { headers: { Authorization: `Bearer ${pass}` } });
+      if (!res.ok) throw new Error("चुकीचा पासवर्ड!");
+      ADMIN_TOKEN = pass;
+      sessionStorage.setItem("college_admin_key", pass);
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+      await loadAllData();
+    } catch (e) {
+      document.getElementById("loginErr").textContent = e.message;
+      sessionStorage.removeItem("college_admin_key");
+    }
+    hideLoader();
+  }
+
+  function logout() { sessionStorage.removeItem("college_admin_key"); location.reload(); }
+
+  async function apiPost(path, body) {
+    const res = await fetch(`${WORKER_URL}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${ADMIN_TOKEN}` },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "API Error");
+    return data;
+  }
+
+  async function fetchJsonSafe(relPath) {
+    try {
+      const res = await fetch(`${WORKER_URL}/api/get-json?path=${encodeURIComponent(relPath)}&t=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${ADMIN_TOKEN}` }
+      });
+      if (!res.ok) return null;
+      const json = await res.json();
+      return json.ok ? json.data : null;
+    } catch { return null; }
+  }
+
+  function showLoader(t) { document.getElementById("loader").style.display = "flex"; document.getElementById("loader-text").innerText = t || "Processing..."; }
+  function hideLoader() { document.getElementById("loader").style.display = "none"; }
+  function showToast(msg, isErr = false) {
+    const t = document.getElementById("toastMsg");
+    t.innerText = msg;
+    t.classList.toggle("error", isErr);
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3000);
+  }
+
+  function switchTab(tabId) {
+    ["news", "home", "pages", "sidebar", "settings"].forEach(id => {
+      const cap = id.charAt(0).toUpperCase() + id.slice(1);
+      document.getElementById("tab" + cap).classList.toggle("active", id === tabId);
+      document.getElementById("section" + cap).style.display = (id === tabId) ? "block" : "none";
+    });
+  }
+
+  function generateSlug(srcId, tgtId) {
+    const title = document.getElementById(srcId).value;
+    document.getElementById(tgtId).value = title.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  /* ================= IMAGE & PDF UPLOAD HELPERS ================= */
+  function setImagePreview(previewId, url) {
+    const img = document.getElementById(previewId);
+    const wrap = document.getElementById("wrap_" + previewId);
+    const txt = document.getElementById("txt_" + previewId);
+    if (img) img.src = url || "";
+    if (wrap) wrap.style.display = url ? "inline-block" : "none";
+    if (txt) txt.style.display = url ? "none" : "block";
+  }
+
+  function clearImage(urlFieldId, previewId, ev) {
+    if (ev) ev.stopPropagation();
+    const el = document.getElementById(urlFieldId);
+    if (el) el.value = "";
+    setImagePreview(previewId, "");
+  }
+
+  function compressToWebP(file, cb) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let w = img.width, h = img.height, maxW = 900;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL("image/webp", 0.8));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleImageUpload(input, previewId, hiddenInputId) {
+    if (!input.files || !input.files[0]) return;
+    showLoader("Compressing & Uploading Image...");
+    compressToWebP(input.files[0], async (base64) => {
+      try {
+        const res = await apiPost("/api/upload-image", { imageBase64: base64 });
+        document.getElementById(hiddenInputId).value = res.url;
+        setImagePreview(previewId, res.url);
+        showToast("Image Uploaded!");
+      } catch (err) { showToast("Upload Error: " + err.message, true); }
+      hideLoader();
+      input.value = "";
+    });
+  }
+
+  function selectQuillImage(editorInstance) {
+    const input = document.createElement("input");
+    input.type = "file"; input.accept = "image/*";
+    input.onchange = () => {
+      if (!input.files[0]) return;
+      showLoader("Uploading Editor Image...");
+      compressToWebP(input.files[0], async (base64) => {
+        try {
+          const res = await apiPost("/api/upload-image", { imageBase64: base64 });
+          const range = editorInstance.getSelection();
+          editorInstance.insertEmbed(range ? range.index : 0, "image", res.url);
+        } catch (err) { showToast("Image Error: " + err.message, true); }
+        hideLoader();
+      });
+    };
+    input.click();
+  }
+
+  function triggerPdfUpload(targetInputOrId) {
+    pdfTargetInputEl = typeof targetInputOrId === "string" ? document.getElementById(targetInputOrId) : targetInputOrId;
+    document.getElementById("globalPdfInput").click();
+  }
+
+  /* ================= LOAD ALL DATA ================= */
+  async function loadAllData() {
+    showLoader("Loading Dashboard Data...");
+    const [settings, home, news, pagesIdx, sidebar] = await Promise.all([
+      fetchJsonSafe("data/settings.json"),
+      fetchJsonSafe("data/homepage.json"),
+      fetchJsonSafe("data/news.json"),
+      fetchJsonSafe("data/pages_index.json"),
+      fetchJsonSafe("data/sidebar.json")
+    ]);
+
+    populateSettings(settings || {});
+    populateHomepage(home || {});
+    globalNewsData = Array.isArray(news) ? news : [];
+    renderNewsTable(1);
+    globalPagesIndex = Array.isArray(pagesIdx) ? pagesIdx : [];
+    renderPagesTable();
+    populateSidebar(sidebar || { enabled: true, widgets: [] });
+    hideLoader();
+  }
+
+  /* ================= 1. NEWS & NOTICES ================= */
+  function renderNewsTable(page) {
+    currentPage = page;
+    const tbody = document.getElementById("newsTableBody");
+    const start = (page - 1) * itemsPerPage;
+    const slice = globalNewsData.slice(start, start + itemsPerPage);
+    if (!slice.length) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No news or notices yet.</td></tr>`;
+    } else {
+      tbody.innerHTML = slice.map((n, i) => `
+        <tr>
+          <td>${n.date || ""}</td>
+          <td><strong>${n.title || ""}</strong></td>
+          <td>${n.category || "Notice"}</td>
+          <td>${n.pdfUrl ? `<a href="${n.pdfUrl}" target="_blank" style="color:#dc2626;"><i class="fas fa-file-pdf"></i> PDF</a>` : "-"}</td>
+          <td>
+            <button class="btn btn-outline" style="padding:6px 10px;" onclick="editNews(${start + i})"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-danger" onclick="deleteNews('${n.slug}')"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>`).join("");
+    }
+    const totalPages = Math.ceil(globalNewsData.length / itemsPerPage) || 1;
+    document.getElementById("newsPagination").innerHTML = `
+      <button class="btn btn-outline" ${currentPage <= 1 ? "disabled" : ""} onclick="renderNewsTable(${currentPage - 1})">Prev</button>
+      <span style="font-size:13px; font-weight:600;">Page ${currentPage} of ${totalPages}</span>
+      <button class="btn btn-outline" ${currentPage >= totalPages ? "disabled" : ""} onclick="renderNewsTable(${currentPage + 1})">Next</button>`;
+  }
+
+  function openNewsModal() {
+    document.getElementById("newsModal").style.display = "flex";
+    document.getElementById("newsSlug").value = "news_" + Date.now();
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsDate").value = new Date().toISOString().split("T")[0];
+    document.getElementById("newsCategory").value = "Notice";
+    document.getElementById("newsLink").value = "";
+    document.getElementById("newsPdfUrl").value = "";
+    document.getElementById("newsThumbUrl").value = "";
+    setImagePreview("newsImgPreview", "");
+    newsEditor.root.innerHTML = "";
+  }
+
+  function closeNewsModal() { document.getElementById("newsModal").style.display = "none"; }
+
+  function editNews(idx) {
+    const n = globalNewsData[idx];
+    if (!n) return;
+    openNewsModal();
+    document.getElementById("newsSlug").value = n.slug;
+    document.getElementById("newsTitle").value = n.title || "";
+    document.getElementById("newsDate").value = n.date || "";
+    document.getElementById("newsCategory").value = n.category || "Notice";
+    document.getElementById("newsLink").value = n.link || "";
+    document.getElementById("newsPdfUrl").value = n.pdfUrl || "";
+    document.getElementById("newsThumbUrl").value = n.thumbnail || "";
+    setImagePreview("newsImgPreview", n.thumbnail || "");
+    newsEditor.root.innerHTML = n.content || "";
+  }
+
+  async function saveNewsData() {
+    const payload = {
+      slug: document.getElementById("newsSlug").value,
+      title: document.getElementById("newsTitle").value.trim(),
+      date: document.getElementById("newsDate").value,
+      category: document.getElementById("newsCategory").value,
+      link: document.getElementById("newsLink").value.trim(),
+      pdfUrl: document.getElementById("newsPdfUrl").value.trim(),
+      thumbnail: document.getElementById("newsThumbUrl").value.trim(),
+      content: newsEditor.root.innerHTML
+    };
+    if (!payload.title) return showToast("Title required!", true);
+    showLoader("Publishing...");
+    try {
+      await apiPost("/api/save-news", payload);
+      closeNewsModal();
+      showToast("News/Notice Published!");
+      globalNewsData = (await fetchJsonSafe("data/news.json")) || [];
+      renderNewsTable(1);
+    } catch (e) { showToast(e.message, true); }
+    hideLoader();
+  }
+
+  async function deleteNews(slug) {
+    if (!confirm("Delete this notice/news?")) return;
+    showLoader("Deleting...");
+    try {
+      await apiPost("/api/delete-news", { slug });
+      showToast("Deleted!");
+      globalNewsData = (await fetchJsonSafe("data/news.json")) || [];
+      renderNewsTable(1);
+    } catch (e) { showToast(e.message, true); }
+    hideLoader();
+  }
+
+  /* ================= 2. HOMEPAGE ================= */
+  function populateHomepage(home) {
+    document.getElementById("sliderContainer").innerHTML = "";
+    if (home.sliders?.length) home.sliders.forEach(s => addSliderImage(s.image, s.link));
+    else addSliderImage();
+
+    document.getElementById("statsContainer").innerHTML = "";
+    if (home.stats?.items?.length) home.stats.items.forEach(st => addStatInput(st.label, st.num));
+    else { addStatInput("Established", ""); addStatInput("Students", ""); }
+    document.getElementById("statDescription").value = home.stats?.desc || "";
+    document.getElementById("statReadMoreLink").value = home.stats?.readMore || "";
+
+    const pr = home.leadership?.principal || {};
+    document.getElementById("namePrincipal").value = pr.name || "";
+    document.getElementById("msgPrincipal").value = pr.msg || "";
+    document.getElementById("urlPrincipal").value = pr.photo || "";
+    setImagePreview("previewPrincipal", pr.photo || "");
+
+    const ps = home.leadership?.president || {};
+    document.getElementById("namePresident").value = ps.name || "";
+    document.getElementById("msgPresident").value = ps.msg || "";
+    document.getElementById("urlPresident").value = ps.photo || "";
+    setImagePreview("previewPresident", ps.photo || "");
+
+    document.getElementById("videoContainer").innerHTML = "";
+    if (home.videos?.length) home.videos.forEach(v => addVideoInput(v));
+    else addVideoInput();
+
+    const pop = home.popup || {};
+    document.getElementById("popupActive").checked = !!pop.active;
+    document.getElementById("popupTitle").value = pop.title || "";
+    document.getElementById("popupDesc").value = pop.desc || "";
+    document.getElementById("popupLink").value = pop.link || "";
+    document.getElementById("popupImgUrl").value = pop.image || "";
+    setImagePreview("popupImgPreview", pop.image || "");
+  }
+
+  function addSliderImage(imgVal = "", linkVal = "") {
+    const uid = "slide_" + Date.now() + Math.floor(Math.random() * 100);
+    const div = document.createElement("div");
+    div.className = "form-group slider-item";
+    div.style.cssText = "display:flex; gap:10px; align-items:center; padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; flex-wrap:wrap;";
+    div.innerHTML = `
+      <input type="hidden" class="slider-url" id="${uid}_url" value="${imgVal}">
+      <div class="mini-thumb-wrap" id="wrap_${uid}_prev" style="display:${imgVal ? 'block' : 'none'};">
+        <img id="${uid}_prev" src="${imgVal}">
+        <button type="button" class="img-del-btn" style="width:18px;height:18px;font-size:11px;top:-6px;right:-6px;" onclick="clearImage('${uid}_url','${uid}_prev',event)">&times;</button>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('${uid}_file').click()"><i class="fas fa-upload"></i> Image</button>
+      <input type="file" id="${uid}_file" accept="image/*" style="display:none;" onchange="handleImageUpload(this,'${uid}_prev','${uid}_url')">
+      <input type="text" class="slider-link" value="${linkVal}" placeholder="Optional Link / Slug" style="flex:1; min-width:160px;">
+      <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>`;
+    document.getElementById("sliderContainer").appendChild(div);
+  }
+
+  function addStatInput(label = "", num = "") {
+    const div = document.createElement("div");
+    div.className = "stat-item form-group";
+    div.style.cssText = "display:flex; gap:10px;";
+    div.innerHTML = `
+      <input type="text" class="stat-label" value="${label}" placeholder="Label (e.g. Students)" style="flex:1;">
+      <input type="text" class="stat-num" value="${num}" placeholder="Value (e.g. 2500+)" style="flex:1;">
+      <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>`;
+    document.getElementById("statsContainer").appendChild(div);
+  }
+
+  function addVideoInput(val = "") {
+    const div = document.createElement("div");
+    div.className = "video-item form-group";
+    div.style.cssText = "display:flex; gap:10px;";
+    div.innerHTML = `
+      <input type="url" class="yt-link" value="${val}" placeholder="YouTube URL (https://youtu.be/...)" style="flex:1;">
+      <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>`;
+    document.getElementById("videoContainer").appendChild(div);
+  }
+
+  async function saveHomepageData() {
+    const sliders = Array.from(document.querySelectorAll(".slider-item")).map(el => ({
+      image: el.querySelector(".slider-url").value.trim(),
+      link: el.querySelector(".slider-link").value.trim()
+    })).filter(s => s.image);
+
+    const statsItems = Array.from(document.querySelectorAll(".stat-item")).map(el => ({
+      label: el.querySelector(".stat-label").value.trim(),
+      num: el.querySelector(".stat-num").value.trim()
+    })).filter(s => s.label && s.num);
+
+    const videos = Array.from(document.querySelectorAll(".yt-link")).map(i => i.value.trim()).filter(Boolean);
+
+    const payload = {
+      sliders,
+      stats: { items: statsItems, desc: document.getElementById("statDescription").value.trim(), readMore: document.getElementById("statReadMoreLink").value.trim() },
+      leadership: {
+        principal: { name: document.getElementById("namePrincipal").value.trim(), msg: document.getElementById("msgPrincipal").value.trim(), photo: document.getElementById("urlPrincipal").value.trim() },
+        president: { name: document.getElementById("namePresident").value.trim(), msg: document.getElementById("msgPresident").value.trim(), photo: document.getElementById("urlPresident").value.trim() }
+      },
+      videos,
+      popup: {
+        active: document.getElementById("popupActive").checked,
+        title: document.getElementById("popupTitle").value.trim(),
+        desc: document.getElementById("popupDesc").value.trim(),
+        image: document.getElementById("popupImgUrl").value.trim(),
+        link: document.getElementById("popupLink").value.trim()
+      }
+    };
+
+    showLoader("Saving Homepage...");
+    try {
+      await apiPost("/api/save-homepage", payload);
+      showToast("Homepage Saved!");
+    } catch (e) { showToast(e.message, true); }
+    hideLoader();
+  }
+
+  /* ================= 3. CUSTOM PAGES ================= */
+  function renderPagesTable() {
+    const tbody = document.getElementById("pagesTableBody");
+    if (!globalPagesIndex.length) {
+      tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">No custom pages created yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = globalPagesIndex.map(p => `
+      <tr>
+        <td><strong>${p.title}</strong></td>
+        <td><code>/${p.slug}</code></td>
+        <td>
+          <button class="btn btn-outline" style="padding:6px 10px;" onclick="editPage('${p.slug}')"><i class="fas fa-edit"></i></button>
+          <button class="btn btn-danger" onclick="deletePage('${p.slug}')"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>`).join("");
+  }
+
+  function openPageModal() {
+    document.getElementById("pageModal").style.display = "flex";
+    document.getElementById("pageTitle").value = "";
+    document.getElementById("pageSlug").value = "";
+    document.getElementById("pageSlug").readOnly = false;
+    document.getElementById("pageShowSidebar").checked = true;
+    pageEditor.root.innerHTML = "";
+    pageTablesData = [];
+    document.getElementById("tablesContainer").innerHTML = "";
+    document.getElementById("linksSectionTitle").value = "";
+    document.getElementById("pageLinksContainer").innerHTML = "";
+    document.getElementById("faqsSectionTitle").value = "";
+    document.getElementById("pageFaqsContainer").innerHTML = "";
+  }
+
+  function closePageModal() { document.getElementById("pageModal").style.display = "none"; }
+
+  async function editPage(slug) {
+    showLoader("Loading Page...");
+    const p = await fetchJsonSafe(`data/pages/${slug}.json`);
+    hideLoader();
+    if (!p) return showToast("Page not found!", true);
+
+    openPageModal();
+    document.getElementById("pageTitle").value = p.title || "";
+    document.getElementById("pageSlug").value = p.slug || slug;
+    document.getElementById("pageSlug").readOnly = true;
+    document.getElementById("pageShowSidebar").checked = p.showSidebar !== false;
+    pageEditor.root.innerHTML = p.content || "";
+
+    const extra = p.extraData || {};
+    if (extra.tables?.length) { pageTablesData = extra.tables; renderAllTables(); }
+    document.getElementById("linksSectionTitle").value = extra.linksTitle || "";
+    if (extra.links?.length) extra.links.forEach(l => addPageLink(l.title, l.url));
+    document.getElementById("faqsSectionTitle").value = extra.faqsTitle || "";
+    if (extra.faqs?.length) extra.faqs.forEach(f => addPageFaq(f.q, f.a));
+  }
+
+  async function saveCustomPage() {
+    const title = document.getElementById("pageTitle").value.trim();
+    const slug = document.getElementById("pageSlug").value.trim();
+    if (!title || !slug) return showToast("Title & Slug required!", true);
+
+    const links = Array.from(document.querySelectorAll(".page-link-item")).map(el => ({
+      title: el.querySelector(".link-title").value.trim(),
+      url: el.querySelector(".link-url").value.trim()
+    })).filter(l => l.title && l.url);
+
+    const faqs = Array.from(document.querySelectorAll(".page-faq-item")).map(el => ({
+      q: el.querySelector(".faq-q").value.trim(),
+      a: el.querySelector(".faq-a").value.trim()
+    })).filter(f => f.q && f.a);
+
+    const payload = {
+      title, slug,
+      content: pageEditor.root.innerHTML,
+      showSidebar: document.getElementById("pageShowSidebar").checked,
+      extraData: {
+        tables: pageTablesData,
+        linksTitle: document.getElementById("linksSectionTitle").value.trim(),
+        links,
+        faqsTitle: document.getElementById("faqsSectionTitle").value.trim(),
+        faqs
+      }
+    };
+
+    showLoader("Publishing Page...");
+    try {
+      await apiPost("/api/save-page", payload);
+      closePageModal();
+      showToast("Page Published!");
+      globalPagesIndex = (await fetchJsonSafe("data/pages_index.json")) || [];
+      renderPagesTable();
+    } catch (e) { showToast(e.message, true); }
+    hideLoader();
+  }
+
+  async function deletePage(slug) {
+    if (!confirm(`Delete page '/${slug}'?`)) return;
+    showLoader("Deleting Page...");
+    try {
+      await apiPost("/api/delete-page", { slug });
+      showToast("Page Deleted!");
+      globalPagesIndex = (await fetchJsonSafe("data/pages_index.json")) || [];
+      renderPagesTable();
+    } catch (e) { showToast(e.message, true); }
+    hideLoader();
+  }
+
+  // Table Builder
+  function addNewTableSection() { pageTablesData.push({ title: "", desc: "", data: [["", ""], ["", ""]] }); renderAllTables(); }
+  function renderAllTables() {
+    const c = document.getElementById("tablesContainer");
+    c.innerHTML = pageTablesData.map((tbl, tIdx) => `
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:12px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <strong>Table ${tIdx + 1}</strong>
+          <button type="button" class="btn btn-danger" style="padding:4px 8px; font-size:12px;" onclick="pageTablesData.splice(${tIdx},1); renderAllTables();">Remove</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="text" placeholder="Table Title" value="${tbl.title}" onchange="pageTablesData[${tIdx}].title=this.value">
+          <input type="text" placeholder="Short Description" value="${tbl.desc}" onchange="pageTablesData[${tIdx}].desc=this.value">
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:12px;" onclick="pageTablesData[${tIdx}].data.push(Array(pageTablesData[${tIdx}].data[0].length).fill('')); renderAllTables();">+ Row</button>
+          <button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:12px;" onclick="pageTablesData[${tIdx}].data.forEach(r=>r.push('')); renderAllTables();">+ Col</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="min-width:max-content; background:white;">
+            ${tbl.data.map((row, rIdx) => `
+              <tr>
+                ${row.map((col, cIdx) => `<td style="padding:4px; border:1px solid #cbd5e1;"><input type="text" value="${col}" onchange="pageTablesData[${tIdx}].data[${rIdx}][${cIdx}]=this.value" style="border:none; padding:4px;"></td>`).join("")}
+                <td style="border:none; width:36px;"><button type="button" class="btn btn-danger" style="padding:4px 7px;" onclick="pageTablesData[${tIdx}].data.splice(${rIdx},1); renderAllTables();">&times;</button></td>
+              </tr>`).join("")}
+          </table>
+        </div>
+      </div>`).join("");
+  }
+
+  function addPageLink(title = "", url = "") {
+    const div = document.createElement("div");
+    div.className = "page-link-item";
+    div.style.cssText = "display:flex; gap:8px; margin-bottom:8px; align-items:center; flex-wrap:wrap;";
+    div.innerHTML = `
+      <input type="text" class="link-title" placeholder="Document / Link Title" value="${title}" style="flex:1; min-width:150px;">
+      <input type="url" class="link-url" placeholder="URL or Upload PDF" value="${url}" style="flex:2; min-width:180px;">
+      <button type="button" class="btn btn-pdf" onclick="triggerPdfUpload(this.previousElementSibling)" title="Upload PDF"><i class="fas fa-file-pdf"></i></button>
+      <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>`;
+    document.getElementById("pageLinksContainer").appendChild(div);
+  }
+
+  function addPageFaq(q = "", a = "") {
+    const div = document.createElement("div");
+    div.className = "page-faq-item";
+    div.style.cssText = "display:flex; flex-direction:column; gap:8px; margin-bottom:12px; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px;";
+    div.innerHTML = `
+      <input type="text" class="faq-q" placeholder="Question / Heading" value="${q}">
+      <textarea class="faq-a" placeholder="Answer / Details" rows="2">${a}</textarea>
+      <div style="text-align:right;"><button type="button" class="btn btn-danger" onclick="this.parentElement.parentElement.remove()">Remove</button></div>`;
+    document.getElementById("pageFaqsContainer").appendChild(div);
+  }
+
+  /* ================= 4. SIDEBAR WIDGETS BUILDER (DRAG & DROP) ================= */
+  function populateSidebar(sidebar) {
+    document.getElementById("sidebarEnabled").checked = sidebar.enabled !== false;
+    const c = document.getElementById("sidebarWidgetsContainer");
+    c.innerHTML = "";
+    (sidebar.widgets || []).forEach(w => addSidebarWidget(w.type, w));
+    initSidebarSortable();
+  }
+
+  function initSidebarSortable() {
+    const main = document.getElementById("sidebarWidgetsContainer");
+    if (main && !main.dataset.sortable) {
+      main.dataset.sortable = "1";
+      new Sortable(main, { animation: 150, handle: ".widget-drag" });
+    }
+    document.querySelectorAll(".widget-links-list").forEach(el => {
+      if (!el.dataset.sortable) {
+        el.dataset.sortable = "1";
+        new Sortable(el, { animation: 150, handle: ".link-drag" });
+      }
+    });
+  }
+
+  function addSidebarWidget(type, data = {}) {
+    const wid = "w_" + Date.now() + Math.floor(Math.random() * 1000);
+    const div = document.createElement("div");
+    div.className = "widget-card";
+    div.dataset.type = type;
+
+    let bodyHtml = "";
+    if (type === "link_list") {
+      bodyHtml = `
+        <div id="links_${wid}" class="widget-links-list"></div>
+        <button type="button" class="btn btn-outline" style="margin-top:8px; padding:5px 10px; font-size:12px;" onclick="addWidgetLinkItem('links_${wid}')">
+          <i class="fas fa-plus"></i> Add Link Item
+        </button>`;
+    } else if (type === "text") {
+      bodyHtml = `<textarea class="w-text-content" rows="3" placeholder="Enter notice, office hours, or HTML text...">${data.content || ""}</textarea>`;
+    } else if (type === "image") {
+      const imgUrl = data.imageUrl || "";
+      bodyHtml = `
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input type="hidden" class="w-img-url" id="url_${wid}" value="${imgUrl}">
+          <div class="mini-thumb-wrap" id="wrap_prev_${wid}" style="display:${imgUrl ? 'block' : 'none'};">
+            <img id="prev_${wid}" src="${imgUrl}">
+            <button type="button" class="img-del-btn" style="width:18px;height:18px;font-size:11px;top:-6px;right:-6px;" onclick="clearImage('url_${wid}','prev_${wid}',event)">&times;</button>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('file_${wid}').click()"><i class="fas fa-upload"></i> Upload Image</button>
+          <input type="file" id="file_${wid}" accept="image/*" style="display:none;" onchange="handleImageUpload(this,'prev_${wid}','url_${wid}')">
+          <input type="text" class="w-img-link" value="${data.link || ""}" placeholder="Optional Click Link / Slug" style="flex:1; min-width:160px;">
+        </div>`;
+    }
+
+    div.innerHTML = `
+      <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+        <i class="fas fa-grip-vertical drag-handle widget-drag" title="Drag to reorder"></i>
+        <span class="widget-badge">${type.replace("_", " ")}</span>
+        <input type="text" class="w-title" value="${data.title || ""}" placeholder="Widget Heading (e.g. Quick Links / Departments)" style="flex:1; padding:7px 10px;">
+        <button type="button" class="btn btn-danger" onclick="this.closest('.widget-card').remove()"><i class="fas fa-trash"></i></button>
+      </div>
+      ${bodyHtml}`;
+
+    document.getElementById("sidebarWidgetsContainer").appendChild(div);
+    if (type === "link_list") {
+      const items = data.items || [];
+      if (items.length) items.forEach(it => addWidgetLinkItem(`links_${wid}`, it.name, it.link));
+      else addWidgetLinkItem(`links_${wid}`);
+    }
+    initSidebarSortable();
+  }
+
+  function addWidgetLinkItem(containerId, name = "", link = "") {
+    const row = document.createElement("div");
+    row.className = "widget-link-row";
+    row.innerHTML = `
+      <i class="fas fa-grip-vertical drag-handle link-drag"></i>
+      <input type="text" class="wl-name" value="${name}" placeholder="Item Name (e.g. B.Sc. Dept)" style="flex:1; min-width:130px; padding:6px;">
+      <input type="text" class="wl-link" value="${link}" placeholder="Slug or URL (e.g. bsc or https://...)" style="flex:1.5; min-width:150px; padding:6px;">
+      <button type="button" class="btn btn-pdf" style="padding:6px 9px;" onclick="triggerPdfUpload(this.previousElementSibling)" title="Upload PDF"><i class="fas fa-file-pdf"></i></button>
+      <button type="button" class="btn btn-danger" style="padding:5px 8px;" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>`;
+    document.getElementById(containerId).appendChild(row);
+    initSidebarSortable();
+  }
+
+  async function saveSidebarData() {
+    const widgets = Array.from(document.querySelectorAll("#sidebarWidgetsContainer .widget-card")).map(card => {
+      const type = card.dataset.type;
+      const title = card.querySelector(".w-title").value.trim();
+      if (type === "link_list") {
+        const items = Array.from(card.querySelectorAll(".widget-link-row")).map(r => ({
+          name: r.querySelector(".wl-name").value.trim(),
+          link: r.querySelector(".wl-link").value.trim()
+        })).filter(i => i.name);
+        return { type, title, items };
+      }
+      if (type === "text") {
+        return { type, title, content: card.querySelector(".w-text-content").value.trim() };
+      }
+      return {
+        type, title,
+        imageUrl: card.querySelector(".w-img-url").value.trim(),
+        link: card.querySelector(".w-img-link").value.trim()
+      };
+    });
+
+    showLoader("Saving Sidebar...");
+    try {
+      await apiPost("/api/save-sidebar", { enabled: document.getElementById("sidebarEnabled").checked, widgets });
+      showToast("Sidebar Widgets Saved!");
+    } catch (e) { showToast(e.message, true); }
+    hideLoader();
+  }
+
+  /* ================= 5. GLOBAL SETTINGS & MENU BUILDER ================= */
+  function populateSettings(s) {
+    document.getElementById("siteTitle").value = s.siteTitle || "";
+    document.getElementById("siteSlogan").value = s.siteSlogan || "";
+    document.getElementById("logoUrl").value = s.logoUrl || "";
+    setImagePreview("logoPreview", s.logoUrl || "");
+    document.getElementById("faviconUrl").value = s.faviconUrl || "";
+    setImagePreview("faviconPreview", s.faviconUrl || "");
+
+    document.getElementById("setInstituteName").value = s.instituteName || "";
+    document.getElementById("setUniversity").value = s.university || "";
+    document.getElementById("setRanking").value = s.ranking || "";
+    document.getElementById("setPhone").value = s.phone || "";
+    document.getElementById("setPhone2").value = s.phone2 || "";
+    document.getElementById("setEmail").value = s.email || "";
+    document.getElementById("setMap").value = s.mapLink || "";
+    document.getElementById("setAddress").value = s.address || "";
+    document.getElementById("setFb").value = s.fb || "";
+    document.getElementById("setYt").value = s.yt || "";
+    document.getElementById("setInsta").value = s.insta || "";
+    document.getElementById("setXlink").value = s.xLink || "";
+    document.getElementById("setLinkedin").value = s.linkedin || "";
+
+    document.getElementById("menuContainer").innerHTML = "";
+    if (s.menus?.length) s.menus.forEach(m => addMainMenuItem(m.name, m.slug, m.subMenus || []));
+    else addMainMenuItem("Home", "index");
+
+    document.getElementById("footerLinksContainer").innerHTML = "";
+    if (s.footers?.length) s.footers.forEach(f => addFooterLink(f.name, f.slug));
+    else addFooterLink();
+    initMenuSortable();
+  }
+
+  function initMenuSortable() {
+    const mc = document.getElementById("menuContainer");
+    if (mc && !mc.dataset.sortable) {
+      mc.dataset.sortable = "1";
+      new Sortable(mc, { animation: 150, handle: ".menu-drag" });
+    }
+    document.querySelectorAll(".sub-menu-container").forEach(el => {
+      if (!el.dataset.sortable) {
+        el.dataset.sortable = "1";
+        new Sortable(el, { animation: 150, handle: ".sub-drag" });
+      }
+    });
+  }
+
+  function addMainMenuItem(name = "", slug = "", subMenus = []) {
+    const uid = "menu_" + Date.now() + Math.floor(Math.random() * 100);
+    const div = document.createElement("div");
+    div.className = "menu-item-box main-menu-item";
+    div.innerHTML = `
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <i class="fas fa-grip-vertical drag-handle menu-drag"></i>
+        <input type="text" class="menu-name" value="${name}" placeholder="Menu Name" style="flex:1; min-width:130px; padding:7px;">
+        <input type="text" class="menu-slug" value="${slug}" placeholder="Slug / Link" style="flex:1; min-width:130px; padding:7px;">
+        <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:12px;" onclick="addSubMenuItem('${uid}')">+ Sub</button>
+        <button type="button" class="btn btn-danger" onclick="this.closest('.main-menu-item').remove()"><i class="fas fa-trash"></i></button>
+      </div>
+      <div id="${uid}" class="sub-menu-container"></div>`;
+    document.getElementById("menuContainer").appendChild(div);
+    subMenus.forEach(sub => addSubMenuItem(uid, sub.name, sub.slug));
+    initMenuSortable();
+  }
+
+  function addSubMenuItem(containerId, name = "", slug = "") {
+    const div = document.createElement("div");
+    div.className = "sub-menu-box sub-menu-item";
+    div.innerHTML = `
+      <i class="fas fa-grip-vertical drag-handle sub-drag"></i>
+      <input type="text" class="sub-menu-name" value="${name}" placeholder="Sub Menu Name" style="flex:1; min-width:120px; padding:6px;">
+      <input type="text" class="sub-menu-slug" value="${slug}" placeholder="Slug / Link" style="flex:1; min-width:120px; padding:6px;">
+      <button type="button" class="btn btn-danger" style="padding:5px 8px;" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>`;
+    document.getElementById(containerId).appendChild(div);
+    initMenuSortable();
+  }
+
+  function addFooterLink(name = "", slug = "") {
+    const div = document.createElement("div");
+    div.style.cssText = "display:flex; gap:8px; margin-top:8px;";
+    div.innerHTML = `
+      <input type="text" class="footer-name" value="${name}" placeholder="Link Name" style="flex:1;">
+      <input type="text" class="footer-slug" value="${slug}" placeholder="Slug / URL" style="flex:1;">
+      <button type="button" class="btn btn-danger" onclick="this.parentElement.remove()"><i class="fas fa-trash"></i></button>`;
+    document.getElementById("footerLinksContainer").appendChild(div);
+  }
+
+  async function saveGlobalSettings() {
+    const menus = Array.from(document.querySelectorAll(".main-menu-item")).map(m => ({
+      name: m.querySelector(".menu-name").value.trim(),
+      slug: m.querySelector(".menu-slug").value.trim(),
+      subMenus: Array.from(m.querySelectorAll(".sub-menu-item")).map(s => ({
+        name: s.querySelector(".sub-menu-name").value.trim(),
+        slug: s.querySelector(".sub-menu-slug").value.trim()
+      })).filter(s => s.name)
+    })).filter(m => m.name);
+
+    const footers = Array.from(document.querySelectorAll("#footerLinksContainer > div")).map(d => ({
+      name: d.querySelector(".footer-name").value.trim(),
+      slug: d.querySelector(".footer-slug").value.trim()
+    })).filter(f => f.name);
+
+    const payload = {
+      siteTitle: document.getElementById("siteTitle").value.trim(),
+      siteSlogan: document.getElementById("siteSlogan").value.trim(),
+      logoUrl: document.getElementById("logoUrl").value.trim(),
+      faviconUrl: document.getElementById("faviconUrl").value.trim(),
+      instituteName: document.getElementById("setInstituteName").value.trim(),
+      university: document.getElementById("setUniversity").value.trim(),
+      ranking: document.getElementById("setRanking").value.trim(),
+      phone: document.getElementById("setPhone").value.trim(),
+      phone2: document.getElementById("setPhone2").value.trim(),
+      email: document.getElementById("setEmail").value.trim(),
+      mapLink: document.getElementById("setMap").value.trim(),
+      address: document.getElementById("setAddress").value.trim(),
+      fb: document.getElementById("setFb").value.trim(),
+      yt: document.getElementById("setYt").value.trim(),
+      insta: document.getElementById("setInsta").value.trim(),
+      xLink: document.getElementById("setXlink").value.trim(),
+      linkedin: document.getElementById("setLinkedin").value.trim(),
+      menus, footers
+    };
+
+    showLoader("Saving Settings...");
+    try {
+      await apiPost("/api/save-settings", payload);
+      showToast("Settings Saved!");
+    } catch (e) { showToast(e.message, true); }
+    hideLoader();
+  }
+</script>
+</body>
+</html>
