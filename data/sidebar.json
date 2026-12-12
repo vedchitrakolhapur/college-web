@@ -1,0 +1,35 @@
+{
+  "enabled": true,
+  "widgets": [
+    {
+      "type": "link_list",
+      "title": "About us",
+      "items": [
+        {
+          "name": "About College",
+          "link": "#"
+        },
+        {
+          "name": "Vision & Mission",
+          "link": "#"
+        },
+        {
+          "name": "President’s Message",
+          "link": "#"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Dept",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053035414.webp",
+      "link": ""
+    },
+    {
+      "type": "text",
+      "title": "Imp Update",
+      "content": "We mold our students to stand in society by developing specific skills in them. Our cultural activities imbibe in our students a sense of team work and social awareness. We see that our student should be well-versed in general knowledge, letter writing, values and ethics in society. The college strives hard to fulfill the academic requirement and to develop a sense of quality and excellence in education."
+    }
+  ],
+  "updated_at": 1797053079
+}
