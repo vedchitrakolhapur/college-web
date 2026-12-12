@@ -473,7 +473,7 @@
 
 <script>
   /* ================= CONFIGURATION ================= */
-  const WORKER_URL = "https://collegesite-api.vedchitra.info";
+  const API_URL = "https://collegesite-api.vedchitra.info";
   /* ==================================================================================== */
 
   let ADMIN_TOKEN = sessionStorage.getItem("college_admin_key") || "";
@@ -527,7 +527,7 @@
   async function verifyAndStart(pass) {
     showLoader("Verifying Login...");
     try {
-      const res = await fetch(`${WORKER_URL}/api/verify`, { headers: { Authorization: `Bearer ${pass}` } });
+      const res = await fetch(`${API_URL}/api/verify`, { headers: { Authorization: `Bearer ${pass}` } });
       if (!res.ok) throw new Error("चुकीचा पासवर्ड!");
       ADMIN_TOKEN = pass;
       sessionStorage.setItem("college_admin_key", pass);
@@ -544,7 +544,7 @@
   function logout() { sessionStorage.removeItem("college_admin_key"); location.reload(); }
 
   async function apiPost(path, body) {
-    const res = await fetch(`${WORKER_URL}${path}`, {
+    const res = await fetch(`${API_URL}${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${ADMIN_TOKEN}` },
       body: JSON.stringify(body)
@@ -556,7 +556,7 @@
 
   async function fetchJsonSafe(relPath) {
     try {
-      const res = await fetch(`${WORKER_URL}/api/get-json?path=${encodeURIComponent(relPath)}&t=${Date.now()}`, {
+      const res = await fetch(`${API_URL}/api/get-json?path=${encodeURIComponent(relPath)}&t=${Date.now()}`, {
         headers: { Authorization: `Bearer ${ADMIN_TOKEN}` },
         cache: "no-store"
       });
