@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <style>
-    :root { --primary: #0f172a; --secondary: #3b82f6; --bg: #f8fafc; --text: #334155; }
+    :root { --primary: #0f172a; --secondary: #3b82f6; --bg: #f1f5f9; --text: #334155; }
     * { box-sizing: border-box; }
     body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
 
@@ -37,10 +37,11 @@
     .dropdown a:hover { background: #f8fafc; color: var(--secondary); padding-left: 20px; }
     .mobile-menu-btn { display: none; color: #fff; font-size: 22px; background: none; border: none; padding: 12px 18px; cursor: pointer; }
 
-    /* Wrapper & Grids */
-    .page-wrapper { max-width: 1240px; width: 100%; margin: 22px auto; padding: 0 16px; flex: 1; }
-    .layout-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; margin-top: 28px; }
+    /* Wrapper & Grids (Mobile Overflow Fixed) */
+    .page-wrapper { max-width: 1240px; width: 100%; margin: 22px auto; padding: 0 14px; flex: 1; }
+    .layout-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 28px; }
     .layout-grid.has-sidebar { grid-template-columns: minmax(0, 1fr) 310px; }
+    .layout-grid > * { min-width: 0; }
 
     /* Hero Slider with Arrows & Dots */
     .slider-wrapper { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08); background: #0f172a; }
@@ -67,10 +68,23 @@
 
     /* Stats (Full Width) */
     .stats-box { background: linear-gradient(135deg, #0f172a, #1e293b); border-radius: 14px; padding: 32px 24px; margin-top: 26px; color: #fff; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; text-align: center; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; text-align: center; }
     .stat-card { padding: 16px; background: rgba(255,255,255,0.06); border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
-    .stat-card h3 { color: #60a5fa; margin: 0; font-size: 30px; }
-    .stat-card p { color: #cbd5e1; margin: 6px 0 0; font-size: 13px; text-transform: uppercase; }
+    .stat-card h3 { color: #60a5fa; margin: 0; font-size: 28px; }
+    .stat-card p { color: #cbd5e1; margin: 6px 0 0; font-size: 12.5px; text-transform: uppercase; }
+
+    /* Distinct Colored Section Panels */
+    .section-panel { padding: 28px 22px; border-radius: 16px; margin-bottom: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .sec-leadership { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); border: 1px solid #bfdbfe; }
+    .sec-leadership .sec-head .bar { background: #2563eb; }
+    .sec-news { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); border: 1px solid #fde68a; }
+    .sec-news .sec-head .bar { background: #d97706; }
+    .sec-videos { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); border: 1px solid #ddd6fe; }
+    .sec-videos .sec-head .bar { background: #7c3aed; }
+
+    .sec-head { text-align: center; margin: 0 0 22px; }
+    .sec-head h2 { color: var(--primary); font-size: 23px; margin: 0; }
+    .sec-head .bar { height: 4px; width: 55px; background: var(--secondary); margin: 8px auto 0; border-radius: 2px; }
 
     /* Sidebar Widgets */
     .sidebar-col { display: flex; flex-direction: column; gap: 20px; }
@@ -84,41 +98,41 @@
     .widget-links a:hover { color: var(--secondary); padding-left: 8px; }
     .widget-img { width: 100%; height: auto; border-radius: 6px; display: block; }
 
-    /* Main Sections */
-    .sec-head { text-align: center; margin: 34px 0 22px; }
-    .sec-head:first-child { margin-top: 0; }
-    .sec-head h2 { color: var(--primary); font-size: 24px; margin: 0; }
-    .sec-head .bar { height: 4px; width: 55px; background: var(--secondary); margin: 8px auto 0; border-radius: 2px; }
+    /* Leadership Cards */
+    .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .leader-card { background: #fff; padding: 24px 18px; border-radius: 14px; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.05); border-top: 4px solid #2563eb; }
+    .leader-card img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid #eff6ff; margin-bottom: 12px; }
 
-    .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .leader-card { background: #fff; padding: 26px 20px; border-radius: 14px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary); }
-    .leader-card img { width: 115px; height: 115px; border-radius: 50%; object-fit: cover; border: 4px solid #eff6ff; margin-bottom: 12px; }
+    /* News Table */
+    .news-card-box { background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); overflow: hidden; border: 1px solid #fde68a; }
+    .news-table { width: 100%; border-collapse: collapse; }
+    .news-table th { background: #fef3c7; padding: 12px 14px; text-align: left; color: #78350f; font-size: 13.5px; border-bottom: 2px solid #fde68a; }
+    .news-table td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; font-size: 14px; vertical-align: middle; }
+    .news-table tr:hover { background: #fffbeb; cursor: pointer; }
+    .cat-pill { padding: 3px 9px; border-radius: 4px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
-    .news-card-box { background: #fff; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e2e8f0; }
-    .news-table { width: 100%; border-collapse: collapse; min-width: 520px; }
-    .news-table th { background: #f8fafc; padding: 12px 15px; text-align: left; color: #475569; font-size: 13.5px; border-bottom: 2px solid #e2e8f0; }
-    .news-table td { padding: 12px 15px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
-    .news-table tr:hover { background: #f8fafc; cursor: pointer; }
-    .cat-pill { padding: 3px 9px; border-radius: 4px; font-size: 12px; font-weight: 600; }
-
+    /* Video Gallery */
     .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
     .video-grid iframe { width: 100%; height: 220px; border-radius: 12px; border: none; box-shadow: 0 6px 15px rgba(0,0,0,0.08); }
 
-    /* Modals */
+    /* Modals + Hidden Vertical Scrollbar */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.75); z-index: 9999; display: none; justify-content: center; align-items: center; padding: 16px; backdrop-filter: blur(4px); }
-    .modal-box { background: #fff; max-width: 680px; width: 100%; border-radius: 12px; overflow: hidden; max-height: 90vh; display: flex; flex-direction: column; position: relative; }
-    .modal-head { background: #f8fafc; padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
-    .modal-body { padding: 20px; overflow-y: auto; }
+    .modal-box { background: #fff; max-width: 680px; width: 100%; border-radius: 12px; overflow: hidden; max-height: 88vh; display: flex; flex-direction: column; position: relative; }
+    .popup-scroll-box { overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .popup-scroll-box::-webkit-scrollbar { display: none; }
+    .modal-head { background: #f8fafc; padding: 14px 18px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+    .modal-body { padding: 20px; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .modal-body::-webkit-scrollbar { display: none; }
     .btn-pill { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; color: #fff; }
 
     /* Footer */
-    footer { background: var(--primary); color: #cbd5e1; padding: 48px 20px 20px; margin-top: 50px; font-size: 14px; }
+    footer { background: var(--primary); color: #cbd5e1; padding: 48px 20px 20px; margin-top: 40px; font-size: 14px; }
     .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; border-bottom: 1px solid #334155; padding-bottom: 30px; margin-bottom: 18px; }
     footer a { color: #94a3b8; text-decoration: none; }
     footer a:hover { color: #60a5fa; }
 
     @media (max-width: 960px) {
-      .layout-grid.has-sidebar { grid-template-columns: 1fr; }
+      .layout-grid.has-sidebar { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 768px) {
       .nav-container { justify-content: flex-end; }
@@ -132,7 +146,11 @@
       .hero-slide img { height: 220px; }
       .slider-arrow { width: 34px; height: 34px; font-size: 14px; }
       .site-header h1 { font-size: 21px; }
-      .stats-box { padding: 22px 16px; }
+      .stats-box { padding: 22px 14px; }
+      .section-panel { padding: 20px 14px; }
+      .leader-grid, .video-grid { grid-template-columns: 1fr; }
+      .col-action { display: none; }
+      .news-table th, .news-table td { padding: 10px 8px; font-size: 13px; }
     }
   </style>
 </head>
@@ -167,15 +185,17 @@
     </div>
   </div>
 
-  <!-- Homepage Popup Modal -->
+  <!-- Homepage Popup Modal (Scrollable with Hidden Scrollbar) -->
   <div id="homePopupModal" class="modal-overlay" onclick="if(event.target===this) this.style.display='none'">
     <div class="modal-box" style="max-width:540px; text-align:center;">
-      <button onclick="document.getElementById('homePopupModal').style.display='none'" style="position:absolute; top:10px; right:10px; background:rgba(0,0,0,0.6); color:#fff; border:none; width:30px; height:30px; border-radius:50%; font-size:18px; cursor:pointer;">&times;</button>
-      <img id="popImg" src="" style="width:100%; max-height:320px; object-fit:cover; display:none;">
-      <div style="padding:22px;">
-        <h2 id="popTitle" style="margin:0 0 10px; color:var(--primary);"></h2>
-        <p id="popDesc" style="color:#475569; margin:0 0 18px;"></p>
-        <a id="popLink" href="#" class="btn-pill" style="background:var(--secondary); display:none;">Read More</a>
+      <button onclick="document.getElementById('homePopupModal').style.display='none'" style="position:absolute; top:10px; right:10px; background:rgba(0,0,0,0.65); color:#fff; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; cursor:pointer; z-index:10;">&times;</button>
+      <div class="popup-scroll-box">
+        <img id="popImg" src="" style="width:100%; height:auto; display:none;">
+        <div style="padding:22px;">
+          <h2 id="popTitle" style="margin:0 0 10px; color:var(--primary); font-size:21px;"></h2>
+          <p id="popDesc" style="color:#475569; margin:0 0 18px; line-height:1.7; font-size:14.5px;"></p>
+          <a id="popLink" href="#" class="btn-pill" style="background:var(--secondary); display:none;">Read More</a>
+        </div>
       </div>
     </div>
   </div>
@@ -349,7 +369,7 @@
     function renderHomepage(home, newsList) {
       let topHtml = "";
 
-      // 1. Hero Slider (Full Width with Arrows & Dots)
+      // 1. Hero Slider (Full Width)
       if (home.sliders?.length) {
         totalSlides = home.sliders.length;
         topHtml += `
@@ -380,18 +400,19 @@
       }
       document.getElementById("topFullWidthSection").innerHTML = topHtml;
 
-      // Below Full Width: Leadership, News & Notices, Video Gallery (Next to Sidebar)
       let mainHtml = "";
 
-      // 3. Leadership
+      // 3. Leadership (Blue Theme)
       const pr = home.leadership?.principal, ps = home.leadership?.president;
       if (pr?.name || ps?.name) {
-        mainHtml += `<div class="sec-head"><h2>Leadership</h2><div class="bar"></div></div><div class="leader-grid">`;
+        mainHtml += `<section class="section-panel sec-leadership">
+          <div class="sec-head"><h2>Leadership</h2><div class="bar"></div></div>
+          <div class="leader-grid">`;
         if (pr?.name) {
           mainHtml += `<div class="leader-card">
             ${pr.photo ? `<img src="${pr.photo}" alt="Principal">` : ""}
             <h3 style="margin:0; color:var(--primary);">${pr.name}</h3>
-            <p style="color:var(--secondary); font-weight:600; font-size:13px; margin:4px 0 12px;">PRINCIPAL</p>
+            <p style="color:#2563eb; font-weight:600; font-size:13px; margin:4px 0 12px;">PRINCIPAL</p>
             <p style="font-style:italic; font-size:14px; color:#475569;">${pr.msg || ""}</p>
           </div>`;
         }
@@ -399,43 +420,47 @@
           mainHtml += `<div class="leader-card">
             ${ps.photo ? `<img src="${ps.photo}" alt="President">` : ""}
             <h3 style="margin:0; color:var(--primary);">${ps.name}</h3>
-            <p style="color:var(--secondary); font-weight:600; font-size:13px; margin:4px 0 12px;">PRESIDENT</p>
+            <p style="color:#2563eb; font-weight:600; font-size:13px; margin:4px 0 12px;">PRESIDENT</p>
             <p style="font-style:italic; font-size:14px; color:#475569;">${ps.msg || ""}</p>
           </div>`;
         }
-        mainHtml += `</div>`;
+        mainHtml += `</div></section>`;
       }
 
-      // 4. News & Notices
+      // 4. News & Notices (Amber Theme)
       if (newsList.length) {
-        mainHtml += `<div class="sec-head"><h2>News & Notices</h2><div class="bar"></div></div>
-        <div class="news-card-box"><div style="overflow-x:auto;"><table class="news-table">
-          <thead><tr><th>Date</th><th>Title</th><th>Type</th><th>Action</th></tr></thead>
-          <tbody>${newsList.slice(0, 15).map((n, idx) => {
-            const col = n.category === "Notice" ? "#ef4444" : (n.category === "Event" ? "#10b981" : "#3b82f6");
-            return `<tr onclick="openNewsDetail(${idx})">
-              <td style="white-space:nowrap; color:#64748b;">${n.date || ""}</td>
-              <td style="font-weight:600; color:var(--primary);">${n.title} ${n.pdfUrl ? '<i class="fas fa-file-pdf" style="color:#dc2626; margin-left:5px;"></i>' : ''}</td>
-              <td><span class="cat-pill" style="background:${col}15; color:${col};">${n.category}</span></td>
-              <td><button style="background:#fff; border:1px solid #cbd5e1; padding:5px 10px; border-radius:4px; cursor:pointer;">View</button></td>
-            </tr>`;
-          }).join("")}</tbody>
-        </table></div></div>`;
+        mainHtml += `<section class="section-panel sec-news">
+          <div class="sec-head"><h2>News & Notices</h2><div class="bar"></div></div>
+          <div class="news-card-box"><div style="overflow-x:auto;"><table class="news-table">
+            <thead><tr><th>Date</th><th>Title</th><th>Type</th><th class="col-action">Action</th></tr></thead>
+            <tbody>${newsList.slice(0, 15).map((n, idx) => {
+              const col = n.category === "Notice" ? "#ef4444" : (n.category === "Event" ? "#10b981" : "#3b82f6");
+              return `<tr onclick="openNewsDetail(${idx})">
+                <td style="white-space:nowrap; color:#64748b;">${n.date || ""}</td>
+                <td style="font-weight:600; color:var(--primary);">${n.title} ${n.pdfUrl ? '<i class="fas fa-file-pdf" style="color:#dc2626; margin-left:4px;"></i>' : ''}</td>
+                <td><span class="cat-pill" style="background:${col}15; color:${col};">${n.category}</span></td>
+                <td class="col-action"><button style="background:#fff; border:1px solid #cbd5e1; padding:5px 10px; border-radius:4px; cursor:pointer;">View</button></td>
+              </tr>`;
+            }).join("")}</tbody>
+          </table></div></div>
+        </section>`;
       }
 
-      // 5. Video Gallery
+      // 5. Video Gallery (Purple Theme)
       if (home.videos?.length) {
-        mainHtml += `<div class="sec-head"><h2>Video Gallery</h2><div class="bar"></div></div><div class="video-grid">
-          ${home.videos.map(v => {
-            let emb = v.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/").split("&")[0];
-            return `<iframe src="${emb}" allowfullscreen></iframe>`;
-          }).join("")}
-        </div>`;
+        mainHtml += `<section class="section-panel sec-videos">
+          <div class="sec-head"><h2>Video Gallery</h2><div class="bar"></div></div>
+          <div class="video-grid">
+            ${home.videos.map(v => {
+              let emb = v.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/").split("&")[0];
+              return `<iframe src="${emb}" allowfullscreen></iframe>`;
+            }).join("")}
+          </div>
+        </section>`;
       }
 
       document.getElementById("mainContent").innerHTML = mainHtml || (!topHtml ? `<div style="text-align:center; padding:60px;">Welcome! Setup homepage from <a href="/admin.html">Admin Dashboard</a>.</div>` : "");
 
-      // Auto-scroll slider
       if (totalSlides > 1) {
         setInterval(() => goToSlide(currentSlideIdx + 1), 4500);
       }
