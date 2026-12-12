@@ -1,0 +1,59 @@
+{
+  "sliders": [
+    {
+      "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053501847.webp",
+      "link": ""
+    },
+    {
+      "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053509692.webp",
+      "link": "https://youtu.be/5pV3D14y1FQ?si=e8SeLcrzdllb-n_S"
+    },
+    {
+      "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053525999.webp",
+      "link": ""
+    },
+    {
+      "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053532415.webp",
+      "link": ""
+    }
+  ],
+  "stats": {
+    "items": [
+      {
+        "label": "Established",
+        "num": "1982"
+      },
+      {
+        "label": "Students",
+        "num": "1200"
+      },
+      {
+        "label": "Faculties",
+        "num": "40"
+      }
+    ],
+    "desc": "We Welcome you to Raja Shiv Chhtrapati College, Mahagaon that was established in the year 1982 and it is a distinguished degree college affiliated to Shivaji University. Senapati Prataprao Gujar Shikshan Sanstha, Kandewadi, Tal- Gadhinglaj, Dist-Kolhapur is derived from the name of Founder of Hindvi Swaraj Chatrapati Shivaji Maharaj’s army Chief Sarsenapati Prataprao Gujar. Raja Shivchhatrapati college, Mahagaon is institute established by Former Speaker, Maharashtra Legislative Assembly, Late Shri Krishnarao Rakhmajirao Desai alias Babasaheb Kupekar and his younger brother Bapusaheb Desai alias Balasaheb Kupekar dated on 13 dec 1982. He always thought about rural areas students in Gadhingal Ajara, and Changad. Their Thoughts opened the door of education in this rural areas.",
+    "readMore": "https://collegesite.vedchitra.info/about"
+  },
+  "leadership": {
+    "principal": {
+      "name": "Mr. Principal Name",
+      "msg": "I heartily welcome you at this website of our college",
+      "photo": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053681739.webp"
+    },
+    "president": {
+      "name": "Mr. President Name",
+      "msg": "It is my privilege to bring warm greetings to you after having assumed",
+      "photo": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053687289.webp"
+    }
+  },
+  "videos": [],
+  "popup": {
+    "active": false,
+    "title": "",
+    "desc": "",
+    "image": "",
+    "link": ""
+  },
+  "updated_at": 1797053692
+}
