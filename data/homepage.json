@@ -52,14 +52,17 @@
     }
   },
   "videos": [
-    "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    "https://youtu.be/YRDXaDPlNDs?si=83ZSlAUP2FEDvCPW",
+    "https://youtu.be/EOdq62fXyI8?si=NgC-zKhgMsGSjLLp",
+    "https://youtu.be/8dZetaJz5TI?si=Zee0hqs8sbU2xI1R",
+    "https://youtu.be/WzP5QL7yr64?si=G73wYyZWg9eCLrFI"
   ],
   "popup": {
-    "active": false,
+    "active": true,
     "title": "Admissions Open 2026-27 (B.A. & B.Com.)",
     "desc": "Online & offline admissions for First Year B.A. and B.Com. have started. Visit the college office with required documents.",
     "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053501847.webp",
     "link": "admission-process"
   },
-  "updated_at": 1797060000
+  "updated_at": 1797059980
 }
