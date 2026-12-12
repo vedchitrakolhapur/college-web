@@ -16,16 +16,23 @@
   <style>
     :root { --primary: #0f172a; --secondary: #3b82f6; --bg: #f8fafc; --text: #334155; }
     * { box-sizing: border-box; }
-    body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+    body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
 
-    .site-header { background: #fff; padding: 20px; text-align: center; }
-    .site-header img { max-height: 85px; margin-bottom: 6px; }
-    .site-header h1 { margin: 4px 0; color: var(--primary); font-size: 26px; }
-    .nav-bar { background: var(--primary); position: sticky; top: 0; z-index: 1000; }
+    /* Detailed Header (Same as index.html) */
+    .site-header { background: #fff; padding: 22px 16px 16px; text-align: center; }
+    .site-header img { max-height: 92px; max-width: 100%; margin-bottom: 8px; }
+    .site-header .inst-name { margin: 0; font-size: 13px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+    .site-header h1 { margin: 4px 0; color: var(--primary); font-size: 28px; font-weight: 700; line-height: 1.3; }
+    .site-header .slogan { margin: 0 0 10px; color: #475569; font-style: italic; font-size: 14px; }
+    .badge-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .badge-uni { font-size: 12.5px; color: #475569; background: #f1f5f9; padding: 4px 12px; border-radius: 20px; }
+    .badge-rank { font-size: 12.5px; color: #b45309; background: #fef3c7; border: 1px solid #fde68a; padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+
+    .nav-bar { background: var(--primary); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
     .nav-container { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: center; position: relative; }
-    .nav-list { display: flex; gap: 8px; padding: 0; margin: 0; list-style: none; flex-wrap: wrap; justify-content: center; }
+    .nav-list { display: flex; gap: 6px; padding: 0; margin: 0; list-style: none; flex-wrap: wrap; justify-content: center; }
     .nav-item { position: relative; }
-    .nav-item > a { display: block; color: #fff; text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 14px; }
+    .nav-item > a { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 14px; transition: 0.2s; }
     .nav-item > a:hover { background: rgba(255,255,255,0.1); color: #60a5fa; }
     .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; min-width: 220px; box-shadow: 0 10px 20px rgba(0,0,0,0.12); border-radius: 6px; overflow: hidden; z-index: 1001; flex-direction: column; border: 1px solid #e2e8f0; }
     .nav-item:hover .dropdown { display: flex; }
@@ -33,13 +40,13 @@
     .dropdown a:hover { background: #f8fafc; color: var(--secondary); }
     .mobile-menu-btn { display: none; color: #fff; font-size: 22px; background: none; border: none; padding: 12px 18px; cursor: pointer; }
 
-    .page-wrapper { max-width: 1240px; width: 100%; margin: 28px auto; padding: 0 16px; flex: 1; }
+    .page-wrapper { max-width: 1240px; width: 100%; margin: 26px auto; padding: 0 16px; flex: 1; }
     .layout-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
     .layout-grid.has-sidebar { grid-template-columns: minmax(0, 1fr) 310px; }
 
-    .page-card { background: #fff; padding: 32px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
-    .page-title { margin: 0 0 20px; color: var(--primary); font-size: 28px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
-    .content-area { line-height: 1.8; font-size: 15.5px; color: #334155; }
+    .page-card { background: #fff; padding: 30px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    .page-title { margin: 0 0 20px; color: var(--primary); font-size: 26px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .content-area { line-height: 1.8; font-size: 15.5px; color: #334155; word-wrap: break-word; }
     .content-area img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 18px auto; }
 
     .custom-table-wrap { overflow-x: auto; margin: 16px 0 30px; border-radius: 8px; border: 1px solid #e2e8f0; }
@@ -47,7 +54,7 @@
     .custom-table th { background: var(--secondary); color: #fff; padding: 11px 14px; font-size: 14px; }
     .custom-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
 
-    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
     .doc-link-card { background: #f8fafc; padding: 14px 16px; border-radius: 8px; border: 1px solid #e2e8f0; color: var(--primary); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: 0.2s; }
     .doc-link-card:hover { background: #eff6ff; border-color: #93c5fd; color: var(--secondary); }
 
@@ -65,18 +72,25 @@
     .widget-links a:hover { color: var(--secondary); }
     .widget-img { width: 100%; height: auto; border-radius: 6px; display: block; }
 
-    footer { background: var(--primary); color: #cbd5e1; padding: 30px 20px; margin-top: 50px; text-align: center; font-size: 13.5px; }
-    footer a { color: #94a3b8; text-decoration: none; margin: 0 8px; }
+    .btn-pill { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px; color: #fff; }
+    footer { background: var(--primary); color: #cbd5e1; padding: 48px 20px 20px; margin-top: 50px; font-size: 14px; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; border-bottom: 1px solid #334155; padding-bottom: 30px; margin-bottom: 18px; }
+    footer a { color: #94a3b8; text-decoration: none; }
+    footer a:hover { color: #60a5fa; }
 
     @media (max-width: 960px) { .layout-grid.has-sidebar { grid-template-columns: 1fr; } }
     @media (max-width: 768px) {
       .nav-container { justify-content: flex-end; }
       .mobile-menu-btn { display: block; }
-      .nav-list { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--primary); }
+      .nav-list { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--primary); max-height: 75vh; overflow-y: auto; }
       .nav-list.active { display: flex; }
-      .nav-item:hover .dropdown { position: relative; background: #1e293b; border: none; }
-      .dropdown a { color: #cbd5e1; }
-      .page-card { padding: 20px; }
+      .nav-item > a { border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .nav-item:hover .dropdown { display: none; }
+      .nav-item.open .dropdown { display: flex; position: relative; box-shadow: none; background: #1e293b; border: none; border-radius: 0; }
+      .dropdown a { color: #cbd5e1; border-color: rgba(255,255,255,0.06); padding-left: 26px; }
+      .site-header h1 { font-size: 21px; }
+      .page-card { padding: 18px; }
+      .page-title { font-size: 22px; }
     }
   </style>
 </head>
@@ -85,7 +99,7 @@
   <header class="site-header" id="siteHeader"><h1>College Website</h1></header>
   <nav class="nav-bar">
     <div class="nav-container">
-      <button class="mobile-menu-btn" onclick="document.getElementById('mainMenu').classList.toggle('active')"><i class="fas fa-bars"></i></button>
+      <button class="mobile-menu-btn" onclick="document.getElementById('mainMenu').classList.toggle('active')" aria-label="Menu"><i class="fas fa-bars"></i></button>
       <ul class="nav-list" id="mainMenu"></ul>
     </div>
   </nav>
@@ -102,12 +116,27 @@
   <footer id="siteFooter"></footer>
 
   <script>
+    function normalizeExternalUrl(u) {
+      if (!u) return "#";
+      const s = String(u).trim();
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(s)) return s;
+      return "https://" + s.replace(/^\/+/, "");
+    }
+
     function resolveUrl(slug) {
       if (!slug) return "#";
       const s = String(slug).trim();
       if (s === "index" || s === "home" || s === "/") return "/";
-      if (/^https?:\/\//i.test(s) || s.startsWith("mailto:") || s.startsWith("tel:")) return s;
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(s)) return s;
+      if (s.includes(".") && !s.endsWith(".html")) return "https://" + s;
       return "/" + s.replace(/^\/+/, "").replace(/\.html$/i, "");
+    }
+
+    function toggleMobileSubmenu(e, el) {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        el.closest(".nav-item").classList.toggle("open");
+      }
     }
 
     async function fetchJson(path) {
@@ -140,23 +169,61 @@
 
     function renderHeaderFooter(s) {
       if (s.faviconUrl) document.getElementById("dyn-favicon").href = s.faviconUrl;
+      const uniText = s.university
+        ? (/^affiliated\s+to/i.test(s.university.trim()) ? s.university.trim() : `Affiliated to ${s.university.trim()}`)
+        : "";
+
       document.getElementById("siteHeader").innerHTML = `
         ${s.logoUrl ? `<a href="/"><img src="${s.logoUrl}" alt="Logo"></a>` : ""}
-        <h1>${s.siteTitle || "College Website"}</h1>`;
+        ${s.instituteName ? `<p class="inst-name">${s.instituteName}</p>` : ""}
+        <h1>${s.siteTitle || "College Website"}</h1>
+        ${s.siteSlogan ? `<p class="slogan">${s.siteSlogan}</p>` : ""}
+        <div class="badge-row">
+          ${uniText ? `<span class="badge-uni">${uniText}</span>` : ""}
+          ${s.ranking ? `<span class="badge-rank"><i class="fas fa-award"></i> ${s.ranking}</span>` : ""}
+        </div>`;
 
       const menus = s.menus || [{ name: "Home", slug: "index" }];
       document.getElementById("mainMenu").innerHTML = menus.map(m => {
         const href = resolveUrl(m.slug);
         if (m.subMenus?.length) {
-          return `<li class="nav-item"><a href="${href}">${m.name} <i class="fas fa-chevron-down" style="font-size:10px;"></i></a>
-            <div class="dropdown">${m.subMenus.map(sub => `<a href="${resolveUrl(sub.slug)}">${sub.name}</a>`).join("")}</div></li>`;
+          return `<li class="nav-item">
+            <a href="${href}" onclick="toggleMobileSubmenu(event, this)"><span>${m.name}</span> <i class="fas fa-chevron-down" style="font-size:10px;"></i></a>
+            <div class="dropdown">${m.subMenus.map(sub => `<a href="${resolveUrl(sub.slug)}">${sub.name}</a>`).join("")}</div>
+          </li>`;
         }
         return `<li class="nav-item"><a href="${href}">${m.name}</a></li>`;
       }).join("");
 
+      const socials = [
+        [s.fb, "fab fa-facebook"], [s.yt, "fab fa-youtube"],
+        [s.insta, "fab fa-instagram"], [s.xLink, "fab fa-twitter"], [s.linkedin, "fab fa-linkedin"]
+      ].filter(x => x[0]);
+
       document.getElementById("siteFooter").innerHTML = `
-        <div style="margin-bottom:10px;"><a href="/">Home</a> ${(s.footers || []).map(f => `| <a href="${resolveUrl(f.slug)}">${f.name}</a>`).join(" ")}</div>
-        <div>&copy; ${new Date().getFullYear()} ${s.siteTitle || "College Website"}. All Rights Reserved.</div>`;
+        <div class="footer-grid">
+          <div>
+            <h3 style="color:#fff; margin-top:0;">${s.siteTitle || "College Website"}</h3>
+            ${uniText ? `<p style="margin:4px 0; color:#94a3b8;">${uniText}</p>` : ""}
+            ${s.address ? `<p><i class="fas fa-map-marker-alt" style="color:#3b82f6;"></i> ${s.address}</p>` : ""}
+            ${s.phone ? `<p><i class="fas fa-phone-alt" style="color:#3b82f6;"></i> ${s.phone} ${s.phone2 ? " / " + s.phone2 : ""}</p>` : ""}
+            ${s.email ? `<p><i class="fas fa-envelope" style="color:#3b82f6;"></i> ${s.email}</p>` : ""}
+            <div style="display:flex; gap:14px; margin-top:16px; font-size:20px;">
+              ${socials.map(([u, ic]) => `<a href="${normalizeExternalUrl(u)}" target="_blank" rel="noopener"><i class="${ic}"></i></a>`).join("")}
+            </div>
+          </div>
+          ${s.footers?.length ? `<div>
+            <h3 style="color:#fff; margin-top:0;">Important Links</h3>
+            <ul style="list-style:none; padding:0; margin:0;">
+              ${s.footers.map(f => `<li style="margin-bottom:8px;"><a href="${resolveUrl(f.slug)}"><i class="fas fa-angle-right" style="color:#3b82f6;"></i> ${f.name}</a></li>`).join("")}
+            </ul>
+          </div>` : ""}
+          ${s.mapLink ? `<div>
+            <h3 style="color:#fff; margin-top:0;">Locate Us</h3>
+            <a href="${normalizeExternalUrl(s.mapLink)}" target="_blank" rel="noopener" class="btn-pill" style="background:#10b981;"><i class="fas fa-map-marker-alt"></i> Open in Google Maps</a>
+          </div>` : ""}
+        </div>
+        <div style="text-align:center; font-size:13px; color:#64748b;">&copy; ${new Date().getFullYear()} ${s.siteTitle || "College Website"}. All Rights Reserved.</div>`;
     }
 
     function renderSidebar(sidebar) {
@@ -169,13 +236,14 @@
         if (w.type === "link_list") {
           content = `<ul class="widget-links">${(w.items || []).map(it => {
             const href = resolveUrl(it.link);
-            return `<li><a href="${href}" ${/^https?:\/\//i.test(href) ? 'target="_blank"' : ''}><i class="fas fa-chevron-right" style="font-size:11px; color:var(--secondary);"></i> ${it.name}</a></li>`;
+            return `<li><a href="${href}" ${/^https?:\/\//i.test(href) ? 'target="_blank" rel="noopener"' : ''}><i class="fas fa-chevron-right" style="font-size:11px; color:var(--secondary);"></i> ${it.name}</a></li>`;
           }).join("")}</ul>`;
         } else if (w.type === "text") {
           content = `<div>${(w.content || "").replace(/\n/g, "<br>")}</div>`;
         } else if (w.type === "image" && w.imageUrl) {
           const img = `<img src="${w.imageUrl}" class="widget-img" alt="${w.title || ''}">`;
-          content = w.link ? `<a href="${resolveUrl(w.link)}" ${/^https?:\/\//i.test(w.link) ? 'target="_blank"' : ''}>${img}</a>` : img;
+          const href = resolveUrl(w.link);
+          content = w.link ? `<a href="${href}" ${/^https?:\/\//i.test(href) ? 'target="_blank" rel="noopener"' : ''}>${img}</a>` : img;
         }
         return `<div class="widget-box">${w.title ? `<div class="widget-header">${w.title}</div>` : ""}<div class="widget-body">${content}</div></div>`;
       }).join("");
@@ -186,7 +254,6 @@
       let html = `<h1 class="page-title">${p.title}</h1><div class="content-area">${p.content || ""}</div>`;
       const extra = p.extraData || {};
 
-      // 1. Tables
       if (extra.tables?.length) {
         extra.tables.forEach(tbl => {
           if (tbl.title) html += `<h3 style="margin-top:32px; border-left:4px solid var(--secondary); padding-left:10px;">${tbl.title}</h3>`;
@@ -197,19 +264,17 @@
         });
       }
 
-      // 2. Important Links / PDFs
       if (extra.links?.length) {
         html += `<div style="margin-top:32px;"><h3 style="border-left:4px solid #10b981; padding-left:10px;">${extra.linksTitle || "Important Links"}</h3>
           <div class="links-grid">${extra.links.map(l => {
             const isPdf = /\.pdf(\?|$)/i.test(l.url);
-            return `<a href="${l.url}" target="_blank" class="doc-link-card">
+            return `<a href="${normalizeExternalUrl(l.url)}" target="_blank" rel="noopener" class="doc-link-card">
               <i class="fas ${isPdf ? 'fa-file-pdf' : 'fa-external-link-alt'}" style="color:${isPdf ? '#dc2626' : '#10b981'}; font-size:18px;"></i>
               <span>${l.title}</span>
             </a>`;
           }).join("")}</div></div>`;
       }
 
-      // 3. FAQs
       if (extra.faqs?.length) {
         html += `<div style="margin-top:32px;"><h3 style="border-left:4px solid #f59e0b; padding-left:10px;">${extra.faqsTitle || "FAQs"}</h3>
           ${extra.faqs.map(f => `<details class="faq-item"><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}

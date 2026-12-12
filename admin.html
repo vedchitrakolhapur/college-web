@@ -557,7 +557,8 @@
   async function fetchJsonSafe(relPath) {
     try {
       const res = await fetch(`${WORKER_URL}/api/get-json?path=${encodeURIComponent(relPath)}&t=${Date.now()}`, {
-        headers: { Authorization: `Bearer ${ADMIN_TOKEN}` }
+        headers: { Authorization: `Bearer ${ADMIN_TOKEN}` },
+        cache: "no-store"
       });
       if (!res.ok) return null;
       const json = await res.json();

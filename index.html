@@ -13,23 +13,23 @@
   <style>
     :root { --primary: #0f172a; --secondary: #3b82f6; --bg: #f8fafc; --text: #334155; }
     * { box-sizing: border-box; }
-    body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+    body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
 
     /* Header & Navbar */
-    .site-header { background: #fff; padding: 22px 20px 16px; text-align: center; }
-    .site-header img { max-height: 92px; margin-bottom: 8px; }
+    .site-header { background: #fff; padding: 22px 16px 16px; text-align: center; }
+    .site-header img { max-height: 92px; max-width: 100%; margin-bottom: 8px; }
     .site-header .inst-name { margin: 0; font-size: 13px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
-    .site-header h1 { margin: 4px 0; color: var(--primary); font-size: 28px; font-weight: 700; }
+    .site-header h1 { margin: 4px 0; color: var(--primary); font-size: 28px; font-weight: 700; line-height: 1.3; }
     .site-header .slogan { margin: 0 0 10px; color: #475569; font-style: italic; font-size: 14px; }
-    .badge-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .badge-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .badge-uni { font-size: 12.5px; color: #475569; background: #f1f5f9; padding: 4px 12px; border-radius: 20px; }
     .badge-rank { font-size: 12.5px; color: #b45309; background: #fef3c7; border: 1px solid #fde68a; padding: 4px 12px; border-radius: 20px; font-weight: 600; }
 
     .nav-bar { background: var(--primary); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
     .nav-container { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: center; position: relative; }
-    .nav-list { display: flex; gap: 8px; padding: 0; margin: 0; list-style: none; flex-wrap: wrap; justify-content: center; }
+    .nav-list { display: flex; gap: 6px; padding: 0; margin: 0; list-style: none; flex-wrap: wrap; justify-content: center; }
     .nav-item { position: relative; }
-    .nav-item > a { display: block; color: #fff; text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 14px 14px; transition: 0.2s; }
+    .nav-item > a { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 14px 14px; transition: 0.2s; }
     .nav-item > a:hover { background: rgba(255,255,255,0.1); color: #60a5fa; }
     .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; min-width: 220px; box-shadow: 0 10px 20px rgba(0,0,0,0.12); border-radius: 6px; overflow: hidden; z-index: 1001; flex-direction: column; border: 1px solid #e2e8f0; }
     .nav-item:hover .dropdown { display: flex; }
@@ -37,10 +37,40 @@
     .dropdown a:hover { background: #f8fafc; color: var(--secondary); padding-left: 20px; }
     .mobile-menu-btn { display: none; color: #fff; font-size: 22px; background: none; border: none; padding: 12px 18px; cursor: pointer; }
 
-    /* Layout with Desktop Sidebar */
-    .page-wrapper { max-width: 1240px; width: 100%; margin: 24px auto; padding: 0 16px; flex: 1; }
-    .layout-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    /* Wrapper & Grids */
+    .page-wrapper { max-width: 1240px; width: 100%; margin: 22px auto; padding: 0 16px; flex: 1; }
+    .layout-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; margin-top: 28px; }
     .layout-grid.has-sidebar { grid-template-columns: minmax(0, 1fr) 310px; }
+
+    /* Hero Slider with Arrows & Dots */
+    .slider-wrapper { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08); background: #0f172a; }
+    .hero-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+    .hero-slider::-webkit-scrollbar { display: none; }
+    .hero-slide { scroll-snap-align: center; flex: 0 0 100%; }
+    .hero-slide img { width: 100%; height: 460px; object-fit: cover; display: block; }
+    .slider-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.55); color: #fff; border: none;
+      width: 42px; height: 42px; border-radius: 50%; font-size: 18px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: 0.2s; z-index: 10;
+    }
+    .slider-arrow:hover { background: rgba(15, 23, 42, 0.85); }
+    .slider-prev { left: 14px; }
+    .slider-next { right: 14px; }
+    .slider-dots {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 10; background: rgba(0,0,0,0.3); padding: 6px 12px; border-radius: 20px;
+    }
+    .slider-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.5); border: none; cursor: pointer; padding: 0; transition: 0.2s; }
+    .slider-dot.active { background: #fff; transform: scale(1.2); }
+
+    /* Stats (Full Width) */
+    .stats-box { background: linear-gradient(135deg, #0f172a, #1e293b); border-radius: 14px; padding: 32px 24px; margin-top: 26px; color: #fff; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; text-align: center; }
+    .stat-card { padding: 16px; background: rgba(255,255,255,0.06); border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+    .stat-card h3 { color: #60a5fa; margin: 0; font-size: 30px; }
+    .stat-card p { color: #cbd5e1; margin: 6px 0 0; font-size: 13px; text-transform: uppercase; }
 
     /* Sidebar Widgets */
     .sidebar-col { display: flex; flex-direction: column; gap: 20px; }
@@ -54,36 +84,24 @@
     .widget-links a:hover { color: var(--secondary); padding-left: 8px; }
     .widget-img { width: 100%; height: auto; border-radius: 6px; display: block; }
 
-    /* Hero Slider */
-    .hero-slider { display: flex; overflow-x: auto; gap: 16px; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; border-radius: 14px; }
-    .hero-slider::-webkit-scrollbar { display: none; }
-    .hero-slide { scroll-snap-align: center; flex: 0 0 100%; border-radius: 14px; overflow: hidden; }
-    .hero-slide img { width: 100%; height: 420px; object-fit: cover; display: block; }
-
-    /* Sections */
-    .sec-head { text-align: center; margin: 40px 0 24px; }
-    .sec-head h2 { color: var(--primary); font-size: 25px; margin: 0; }
+    /* Main Sections */
+    .sec-head { text-align: center; margin: 34px 0 22px; }
+    .sec-head:first-child { margin-top: 0; }
+    .sec-head h2 { color: var(--primary); font-size: 24px; margin: 0; }
     .sec-head .bar { height: 4px; width: 55px; background: var(--secondary); margin: 8px auto 0; border-radius: 2px; }
 
-    .stats-box { background: linear-gradient(135deg, #0f172a, #1e293b); border-radius: 14px; padding: 32px 24px; margin: 32px 0; color: #fff; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; text-align: center; }
-    .stat-card { padding: 16px; background: rgba(255,255,255,0.06); border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
-    .stat-card h3 { color: #60a5fa; margin: 0; font-size: 30px; }
-    .stat-card p { color: #cbd5e1; margin: 6px 0 0; font-size: 13px; text-transform: uppercase; }
+    .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .leader-card { background: #fff; padding: 26px 20px; border-radius: 14px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary); }
+    .leader-card img { width: 115px; height: 115px; border-radius: 50%; object-fit: cover; border: 4px solid #eff6ff; margin-bottom: 12px; }
 
-    .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-    .leader-card { background: #fff; padding: 28px 22px; border-radius: 14px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary); }
-    .leader-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #eff6ff; margin-bottom: 14px; }
-
-    /* News Table */
     .news-card-box { background: #fff; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e2e8f0; }
-    .news-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    .news-table th { background: #f8fafc; padding: 13px 16px; text-align: left; color: #475569; font-size: 13.5px; border-bottom: 2px solid #e2e8f0; }
-    .news-table td { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .news-table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    .news-table th { background: #f8fafc; padding: 12px 15px; text-align: left; color: #475569; font-size: 13.5px; border-bottom: 2px solid #e2e8f0; }
+    .news-table td { padding: 12px 15px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
     .news-table tr:hover { background: #f8fafc; cursor: pointer; }
     .cat-pill { padding: 3px 9px; border-radius: 4px; font-size: 12px; font-weight: 600; }
 
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
     .video-grid iframe { width: 100%; height: 220px; border-radius: 12px; border: none; box-shadow: 0 6px 15px rgba(0,0,0,0.08); }
 
     /* Modals */
@@ -95,7 +113,7 @@
 
     /* Footer */
     footer { background: var(--primary); color: #cbd5e1; padding: 48px 20px 20px; margin-top: 50px; font-size: 14px; }
-    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; border-bottom: 1px solid #334155; padding-bottom: 32px; margin-bottom: 18px; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; border-bottom: 1px solid #334155; padding-bottom: 30px; margin-bottom: 18px; }
     footer a { color: #94a3b8; text-decoration: none; }
     footer a:hover { color: #60a5fa; }
 
@@ -105,12 +123,16 @@
     @media (max-width: 768px) {
       .nav-container { justify-content: flex-end; }
       .mobile-menu-btn { display: block; }
-      .nav-list { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--primary); }
+      .nav-list { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--primary); max-height: 75vh; overflow-y: auto; }
       .nav-list.active { display: flex; }
-      .nav-item:hover .dropdown { position: relative; box-shadow: none; background: #1e293b; border: none; }
-      .dropdown a { color: #cbd5e1; border-color: rgba(255,255,255,0.06); }
+      .nav-item > a { border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .nav-item:hover .dropdown { display: none; }
+      .nav-item.open .dropdown { display: flex; position: relative; box-shadow: none; background: #1e293b; border: none; border-radius: 0; }
+      .dropdown a { color: #cbd5e1; border-color: rgba(255,255,255,0.06); padding-left: 26px; }
       .hero-slide img { height: 220px; }
-      .site-header h1 { font-size: 22px; }
+      .slider-arrow { width: 34px; height: 34px; font-size: 14px; }
+      .site-header h1 { font-size: 21px; }
+      .stats-box { padding: 22px 16px; }
     }
   </style>
 </head>
@@ -130,6 +152,10 @@
   </nav>
 
   <div class="page-wrapper">
+    <!-- Full Width Section: Hero Slider + At a Glance (Stats) -->
+    <div id="topFullWidthSection"></div>
+
+    <!-- 2-Column Section: Leadership, News, Videos + Desktop Sidebar -->
     <div class="layout-grid" id="layoutGrid">
       <main id="mainContent">
         <div style="text-align:center; padding:60px 20px; color:#64748b;">
@@ -177,12 +203,22 @@
 
   <script>
     let globalNews = [];
+    let currentSlideIdx = 0;
+    let totalSlides = 0;
+
+    function normalizeExternalUrl(u) {
+      if (!u) return "#";
+      const s = String(u).trim();
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(s)) return s;
+      return "https://" + s.replace(/^\/+/, "");
+    }
 
     function resolveUrl(slug) {
       if (!slug) return "#";
       const s = String(slug).trim();
       if (s === "index" || s === "home" || s === "/") return "/";
-      if (/^https?:\/\//i.test(s) || s.startsWith("mailto:") || s.startsWith("tel:")) return s;
+      if (/^(https?:\/\/|mailto:|tel:)/i.test(s)) return s;
+      if (s.includes(".") && !s.endsWith(".html")) return "https://" + s;
       return "/" + s.replace(/^\/+/, "").replace(/\.html$/i, "");
     }
 
@@ -207,9 +243,20 @@
       renderHomepage(home || {}, globalNews);
     })();
 
+    function toggleMobileSubmenu(e, el) {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        el.closest(".nav-item").classList.toggle("open");
+      }
+    }
+
     function renderHeaderAndFooter(s) {
       if (s.siteTitle) document.title = `${s.siteTitle} | Home`;
       if (s.faviconUrl) document.getElementById("dyn-favicon").href = s.faviconUrl;
+
+      const uniText = s.university
+        ? (/^affiliated\s+to/i.test(s.university.trim()) ? s.university.trim() : `Affiliated to ${s.university.trim()}`)
+        : "";
 
       document.getElementById("siteHeader").innerHTML = `
         ${s.logoUrl ? `<a href="/"><img src="${s.logoUrl}" alt="Logo"></a>` : ""}
@@ -217,7 +264,7 @@
         <h1>${s.siteTitle || "College Website"}</h1>
         ${s.siteSlogan ? `<p class="slogan">${s.siteSlogan}</p>` : ""}
         <div class="badge-row">
-          ${s.university ? `<span class="badge-uni">${s.university}</span>` : ""}
+          ${uniText ? `<span class="badge-uni">${uniText}</span>` : ""}
           ${s.ranking ? `<span class="badge-rank"><i class="fas fa-award"></i> ${s.ranking}</span>` : ""}
         </div>`;
 
@@ -226,7 +273,7 @@
         const href = resolveUrl(m.slug);
         if (m.subMenus && m.subMenus.length) {
           return `<li class="nav-item">
-            <a href="${href}">${m.name} <i class="fas fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></a>
+            <a href="${href}" onclick="toggleMobileSubmenu(event, this)"><span>${m.name}</span> <i class="fas fa-chevron-down" style="font-size:10px;"></i></a>
             <div class="dropdown">${m.subMenus.map(sub => `<a href="${resolveUrl(sub.slug)}">${sub.name}</a>`).join("")}</div>
           </li>`;
         }
@@ -242,11 +289,12 @@
         <div class="footer-grid">
           <div>
             <h3 style="color:#fff; margin-top:0;">${s.siteTitle || "College Website"}</h3>
+            ${uniText ? `<p style="margin:4px 0; color:#94a3b8;">${uniText}</p>` : ""}
             ${s.address ? `<p><i class="fas fa-map-marker-alt" style="color:#3b82f6;"></i> ${s.address}</p>` : ""}
             ${s.phone ? `<p><i class="fas fa-phone-alt" style="color:#3b82f6;"></i> ${s.phone} ${s.phone2 ? " / " + s.phone2 : ""}</p>` : ""}
             ${s.email ? `<p><i class="fas fa-envelope" style="color:#3b82f6;"></i> ${s.email}</p>` : ""}
             <div style="display:flex; gap:14px; margin-top:16px; font-size:20px;">
-              ${socials.map(([u, ic]) => `<a href="${u}" target="_blank"><i class="${ic}"></i></a>`).join("")}
+              ${socials.map(([u, ic]) => `<a href="${normalizeExternalUrl(u)}" target="_blank" rel="noopener"><i class="${ic}"></i></a>`).join("")}
             </div>
           </div>
           ${s.footers?.length ? `<div>
@@ -257,7 +305,7 @@
           </div>` : ""}
           ${s.mapLink ? `<div>
             <h3 style="color:#fff; margin-top:0;">Locate Us</h3>
-            <a href="${s.mapLink}" target="_blank" class="btn-pill" style="background:#10b981;"><i class="fas fa-map-marker-alt"></i> Open in Google Maps</a>
+            <a href="${normalizeExternalUrl(s.mapLink)}" target="_blank" rel="noopener" class="btn-pill" style="background:#10b981;"><i class="fas fa-map-marker-alt"></i> Open in Google Maps</a>
           </div>` : ""}
         </div>
         <div style="text-align:center; font-size:13px; color:#64748b;">&copy; ${new Date().getFullYear()} ${s.siteTitle || "College Website"}. All Rights Reserved.</div>`;
@@ -274,13 +322,14 @@
           content = `<ul class="widget-links">${(w.items || []).map(it => {
             const href = resolveUrl(it.link);
             const isExt = /^https?:\/\//i.test(href);
-            return `<li><a href="${href}" ${isExt ? 'target="_blank"' : ''}><i class="fas fa-chevron-right" style="font-size:11px; color:var(--secondary);"></i> ${it.name}</a></li>`;
+            return `<li><a href="${href}" ${isExt ? 'target="_blank" rel="noopener"' : ''}><i class="fas fa-chevron-right" style="font-size:11px; color:var(--secondary);"></i> ${it.name}</a></li>`;
           }).join("")}</ul>`;
         } else if (w.type === "text") {
           content = `<div>${(w.content || "").replace(/\n/g, "<br>")}</div>`;
         } else if (w.type === "image" && w.imageUrl) {
           const img = `<img src="${w.imageUrl}" class="widget-img" alt="${w.title || ''}">`;
-          content = w.link ? `<a href="${resolveUrl(w.link)}" ${/^https?:\/\//i.test(w.link) ? 'target="_blank"' : ''}>${img}</a>` : img;
+          const href = resolveUrl(w.link);
+          content = w.link ? `<a href="${href}" ${/^https?:\/\//i.test(href) ? 'target="_blank" rel="noopener"' : ''}>${img}</a>` : img;
         }
         return `<div class="widget-box">
           ${w.title ? `<div class="widget-header">${w.title}</div>` : ""}
@@ -289,35 +338,57 @@
       }).join("");
     }
 
-    function renderHomepage(home, newsList) {
-      let html = "";
+    function goToSlide(idx) {
+      const slider = document.getElementById("heroAutoSlider");
+      if (!slider || !totalSlides) return;
+      currentSlideIdx = (idx + totalSlides) % totalSlides;
+      slider.scrollTo({ left: currentSlideIdx * slider.clientWidth, behavior: "smooth" });
+      document.querySelectorAll(".slider-dot").forEach((d, i) => d.classList.toggle("active", i === currentSlideIdx));
+    }
 
-      // 1. Hero Slider
+    function renderHomepage(home, newsList) {
+      let topHtml = "";
+
+      // 1. Hero Slider (Full Width with Arrows & Dots)
       if (home.sliders?.length) {
-        html += `<div class="hero-slider" id="heroAutoSlider">
-          ${home.sliders.map(s => `<div class="hero-slide"><a href="${resolveUrl(s.link)}"><img src="${s.image}" alt="Campus"></a></div>`).join("")}
+        totalSlides = home.sliders.length;
+        topHtml += `
+        <div class="slider-wrapper">
+          <div class="hero-slider" id="heroAutoSlider">
+            ${home.sliders.map(s => `<div class="hero-slide"><a href="${resolveUrl(s.link)}"><img src="${s.image}" alt="Campus"></a></div>`).join("")}
+          </div>
+          ${totalSlides > 1 ? `
+            <button class="slider-arrow slider-prev" onclick="goToSlide(currentSlideIdx - 1)" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-arrow slider-next" onclick="goToSlide(currentSlideIdx + 1)" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            <div class="slider-dots">
+              ${home.sliders.map((_, i) => `<button class="slider-dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}"></button>`).join("")}
+            </div>` : ""}
         </div>`;
       }
 
-      // 2. Stats
+      // 2. At a Glance Stats (Full Width)
       if (home.stats?.items?.length) {
-        html += `<section class="stats-box">
+        topHtml += `<section class="stats-box">
           <div class="stats-grid">
             ${home.stats.items.map(st => `<div class="stat-card"><h3>${st.num}</h3><p>${st.label}</p></div>`).join("")}
           </div>
           ${home.stats.desc ? `<div style="text-align:center; margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.12);">
-            <p style="color:#cbd5e1; max-width:750px; margin:0 auto 16px; line-height:1.7;">${home.stats.desc}</p>
+            <p style="color:#cbd5e1; max-width:800px; margin:0 auto 16px; line-height:1.7;">${home.stats.desc}</p>
             ${home.stats.readMore ? `<a href="${resolveUrl(home.stats.readMore)}" class="btn-pill" style="background:var(--secondary);">Know More <i class="fas fa-arrow-right"></i></a>` : ""}
           </div>` : ""}
         </section>`;
       }
+      document.getElementById("topFullWidthSection").innerHTML = topHtml;
+
+      // Below Full Width: Leadership, News & Notices, Video Gallery (Next to Sidebar)
+      let mainHtml = "";
 
       // 3. Leadership
       const pr = home.leadership?.principal, ps = home.leadership?.president;
       if (pr?.name || ps?.name) {
-        html += `<div class="sec-head"><h2>Leadership</h2><div class="bar"></div></div><div class="leader-grid">`;
+        mainHtml += `<div class="sec-head"><h2>Leadership</h2><div class="bar"></div></div><div class="leader-grid">`;
         if (pr?.name) {
-          html += `<div class="leader-card">
+          mainHtml += `<div class="leader-card">
             ${pr.photo ? `<img src="${pr.photo}" alt="Principal">` : ""}
             <h3 style="margin:0; color:var(--primary);">${pr.name}</h3>
             <p style="color:var(--secondary); font-weight:600; font-size:13px; margin:4px 0 12px;">PRINCIPAL</p>
@@ -325,19 +396,19 @@
           </div>`;
         }
         if (ps?.name) {
-          html += `<div class="leader-card">
+          mainHtml += `<div class="leader-card">
             ${ps.photo ? `<img src="${ps.photo}" alt="President">` : ""}
             <h3 style="margin:0; color:var(--primary);">${ps.name}</h3>
             <p style="color:var(--secondary); font-weight:600; font-size:13px; margin:4px 0 12px;">PRESIDENT</p>
             <p style="font-style:italic; font-size:14px; color:#475569;">${ps.msg || ""}</p>
           </div>`;
         }
-        html += `</div>`;
+        mainHtml += `</div>`;
       }
 
       // 4. News & Notices
       if (newsList.length) {
-        html += `<div class="sec-head"><h2>News & Notices</h2><div class="bar"></div></div>
+        mainHtml += `<div class="sec-head"><h2>News & Notices</h2><div class="bar"></div></div>
         <div class="news-card-box"><div style="overflow-x:auto;"><table class="news-table">
           <thead><tr><th>Date</th><th>Title</th><th>Type</th><th>Action</th></tr></thead>
           <tbody>${newsList.slice(0, 15).map((n, idx) => {
@@ -354,7 +425,7 @@
 
       // 5. Video Gallery
       if (home.videos?.length) {
-        html += `<div class="sec-head"><h2>Video Gallery</h2><div class="bar"></div></div><div class="video-grid">
+        mainHtml += `<div class="sec-head"><h2>Video Gallery</h2><div class="bar"></div></div><div class="video-grid">
           ${home.videos.map(v => {
             let emb = v.replace("watch?v=", "embed/").replace("youtu.be/", "www.youtube.com/embed/").split("&")[0];
             return `<iframe src="${emb}" allowfullscreen></iframe>`;
@@ -362,17 +433,11 @@
         </div>`;
       }
 
-      document.getElementById("mainContent").innerHTML = html || `<div style="text-align:center; padding:60px;">Welcome! Setup homepage from <a href="/admin.html">Admin Dashboard</a>.</div>`;
+      document.getElementById("mainContent").innerHTML = mainHtml || (!topHtml ? `<div style="text-align:center; padding:60px;">Welcome! Setup homepage from <a href="/admin.html">Admin Dashboard</a>.</div>` : "");
 
       // Auto-scroll slider
-      const slider = document.getElementById("heroAutoSlider");
-      if (slider && home.sliders?.length > 1) {
-        let pos = 0;
-        setInterval(() => {
-          pos += slider.clientWidth + 16;
-          if (pos >= slider.scrollWidth) pos = 0;
-          slider.scrollTo({ left: pos, behavior: "smooth" });
-        }, 4000);
+      if (totalSlides > 1) {
+        setInterval(() => goToSlide(currentSlideIdx + 1), 4500);
       }
 
       // Popup
@@ -402,7 +467,7 @@
       const pdf = document.getElementById("nmPdf");
       pdf.href = n.pdfUrl || "#"; pdf.style.display = n.pdfUrl ? "inline-flex" : "none";
       const lnk = document.getElementById("nmLink");
-      lnk.href = n.link || "#"; lnk.style.display = n.link ? "inline-flex" : "none";
+      lnk.href = normalizeExternalUrl(n.link); lnk.style.display = n.link ? "inline-flex" : "none";
       document.getElementById("newsViewModal").style.display = "flex";
     }
   </script>
