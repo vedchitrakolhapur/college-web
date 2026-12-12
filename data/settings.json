@@ -1,0 +1,28 @@
+{
+  "siteTitle": "Raja Shivchhatrapati Arts and Commerce College, Mahagaon",
+  "siteSlogan": "Sarsenapati Prataprao Gujar Shikshan Sanstha, Kanadewadi",
+  "logoUrl": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797052146521.webp",
+  "faviconUrl": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797052157502.webp",
+  "instituteName": "",
+  "university": "",
+  "ranking": "",
+  "phone": "",
+  "phone2": "",
+  "email": "",
+  "mapLink": "",
+  "address": "",
+  "fb": "",
+  "yt": "",
+  "insta": "",
+  "xLink": "",
+  "linkedin": "",
+  "menus": [
+    {
+      "name": "Home",
+      "slug": "index",
+      "subMenus": []
+    }
+  ],
+  "footers": [],
+  "updated_at": 1797052172
+}
