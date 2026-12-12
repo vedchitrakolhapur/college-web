@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="dyn-title">Page | College Website</title>
+  <meta id="dyn-desc" name="description" content="College Information Page">
+  <meta property="og:title" content="College Website">
+  <meta property="og:description" content="College Information Page">
+  <link id="dyn-canonical" rel="canonical" href="">
+  <link id="dyn-favicon" rel="icon" href="">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --primary: #0f172a; --secondary: #3b82f6; --bg: #f8fafc; --text: #334155; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+
+    .site-header { background: #fff; padding: 20px; text-align: center; }
+    .site-header img { max-height: 85px; margin-bottom: 6px; }
+    .site-header h1 { margin: 4px 0; color: var(--primary); font-size: 26px; }
+    .nav-bar { background: var(--primary); position: sticky; top: 0; z-index: 1000; }
+    .nav-container { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: center; position: relative; }
+    .nav-list { display: flex; gap: 8px; padding: 0; margin: 0; list-style: none; flex-wrap: wrap; justify-content: center; }
+    .nav-item { position: relative; }
+    .nav-item > a { display: block; color: #fff; text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 14px; }
+    .nav-item > a:hover { background: rgba(255,255,255,0.1); color: #60a5fa; }
+    .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; min-width: 220px; box-shadow: 0 10px 20px rgba(0,0,0,0.12); border-radius: 6px; overflow: hidden; z-index: 1001; flex-direction: column; border: 1px solid #e2e8f0; }
+    .nav-item:hover .dropdown { display: flex; }
+    .dropdown a { padding: 11px 16px; color: #334155; text-decoration: none; font-size: 13.5px; border-bottom: 1px solid #f1f5f9; }
+    .dropdown a:hover { background: #f8fafc; color: var(--secondary); }
+    .mobile-menu-btn { display: none; color: #fff; font-size: 22px; background: none; border: none; padding: 12px 18px; cursor: pointer; }
+
+    .page-wrapper { max-width: 1240px; width: 100%; margin: 28px auto; padding: 0 16px; flex: 1; }
+    .layout-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .layout-grid.has-sidebar { grid-template-columns: minmax(0, 1fr) 310px; }
+
+    .page-card { background: #fff; padding: 32px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    .page-title { margin: 0 0 20px; color: var(--primary); font-size: 28px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .content-area { line-height: 1.8; font-size: 15.5px; color: #334155; }
+    .content-area img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 18px auto; }
+
+    .custom-table-wrap { overflow-x: auto; margin: 16px 0 30px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .custom-table { width: 100%; border-collapse: collapse; background: #fff; text-align: left; }
+    .custom-table th { background: var(--secondary); color: #fff; padding: 11px 14px; font-size: 14px; }
+    .custom-table td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .doc-link-card { background: #f8fafc; padding: 14px 16px; border-radius: 8px; border: 1px solid #e2e8f0; color: var(--primary); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px; transition: 0.2s; }
+    .doc-link-card:hover { background: #eff6ff; border-color: #93c5fd; color: var(--secondary); }
+
+    details.faq-item { margin-bottom: 12px; background: #f8fafc; padding: 14px 18px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    details.faq-item summary { font-weight: 600; cursor: pointer; color: var(--primary); }
+    details.faq-item p { margin: 12px 0 0; color: #475569; border-top: 1px dashed #cbd5e1; padding-top: 10px; }
+
+    .sidebar-col { display: flex; flex-direction: column; gap: 20px; }
+    .widget-box { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    .widget-header { background: var(--primary); color: #fff; padding: 12px 16px; font-weight: 600; font-size: 15px; border-bottom: 3px solid var(--secondary); }
+    .widget-body { padding: 14px 16px; font-size: 14px; }
+    .widget-links { list-style: none; padding: 0; margin: 0; }
+    .widget-links li { border-bottom: 1px solid #f1f5f9; }
+    .widget-links a { display: flex; align-items: center; gap: 8px; padding: 10px 4px; color: #334155; text-decoration: none; font-weight: 500; }
+    .widget-links a:hover { color: var(--secondary); }
+    .widget-img { width: 100%; height: auto; border-radius: 6px; display: block; }
+
+    footer { background: var(--primary); color: #cbd5e1; padding: 30px 20px; margin-top: 50px; text-align: center; font-size: 13.5px; }
+    footer a { color: #94a3b8; text-decoration: none; margin: 0 8px; }
+
+    @media (max-width: 960px) { .layout-grid.has-sidebar { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .nav-container { justify-content: flex-end; }
+      .mobile-menu-btn { display: block; }
+      .nav-list { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--primary); }
+      .nav-list.active { display: flex; }
+      .nav-item:hover .dropdown { position: relative; background: #1e293b; border: none; }
+      .dropdown a { color: #cbd5e1; }
+      .page-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader"><h1>College Website</h1></header>
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <button class="mobile-menu-btn" onclick="document.getElementById('mainMenu').classList.toggle('active')"><i class="fas fa-bars"></i></button>
+      <ul class="nav-list" id="mainMenu"></ul>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="layout-grid" id="layoutGrid">
+      <main class="page-card" id="pageCard">
+        <div style="text-align:center; padding:50px;"><i class="fas fa-spinner fa-spin fa-2x" style="color:var(--secondary);"></i></div>
+      </main>
+      <aside class="sidebar-col" id="sidebarCol" style="display:none;"></aside>
+    </div>
+  </div>
+
+  <footer id="siteFooter"></footer>
+
+  <script>
+    function resolveUrl(slug) {
+      if (!slug) return "#";
+      const s = String(slug).trim();
+      if (s === "index" || s === "home" || s === "/") return "/";
+      if (/^https?:\/\//i.test(s) || s.startsWith("mailto:") || s.startsWith("tel:")) return s;
+      return "/" + s.replace(/^\/+/, "").replace(/\.html$/i, "");
+    }
+
+    async function fetchJson(path) {
+      try {
+        const res = await fetch(`${path}?t=${Date.now()}`);
+        return res.ok ? await res.json() : null;
+      } catch { return null; }
+    }
+
+    (async function init() {
+      const params = new URLSearchParams(location.search);
+      const pathSlug = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/i, "");
+      const slug = params.get("p") || (pathSlug && pathSlug !== "page" ? pathSlug : "");
+
+      const [settings, sidebar, pageData] = await Promise.all([
+        fetchJson("/data/settings.json"),
+        fetchJson("/data/sidebar.json"),
+        slug ? fetchJson(`/data/pages/${slug}.json`) : null
+      ]);
+
+      renderHeaderFooter(settings || {});
+      if (!pageData) {
+        document.getElementById("pageCard").innerHTML = `<div style="text-align:center; padding:50px;"><h2>404 - Page Not Found</h2><p>हे पेज उपलब्ध नाही.</p><a href="/" style="color:var(--secondary); font-weight:600;">Go to Homepage</a></div>`;
+        return;
+      }
+
+      if (pageData.showSidebar !== false) renderSidebar(sidebar);
+      renderPageContent(pageData, settings?.siteTitle || "College Website");
+    })();
+
+    function renderHeaderFooter(s) {
+      if (s.faviconUrl) document.getElementById("dyn-favicon").href = s.faviconUrl;
+      document.getElementById("siteHeader").innerHTML = `
+        ${s.logoUrl ? `<a href="/"><img src="${s.logoUrl}" alt="Logo"></a>` : ""}
+        <h1>${s.siteTitle || "College Website"}</h1>`;
+
+      const menus = s.menus || [{ name: "Home", slug: "index" }];
+      document.getElementById("mainMenu").innerHTML = menus.map(m => {
+        const href = resolveUrl(m.slug);
+        if (m.subMenus?.length) {
+          return `<li class="nav-item"><a href="${href}">${m.name} <i class="fas fa-chevron-down" style="font-size:10px;"></i></a>
+            <div class="dropdown">${m.subMenus.map(sub => `<a href="${resolveUrl(sub.slug)}">${sub.name}</a>`).join("")}</div></li>`;
+        }
+        return `<li class="nav-item"><a href="${href}">${m.name}</a></li>`;
+      }).join("");
+
+      document.getElementById("siteFooter").innerHTML = `
+        <div style="margin-bottom:10px;"><a href="/">Home</a> ${(s.footers || []).map(f => `| <a href="${resolveUrl(f.slug)}">${f.name}</a>`).join(" ")}</div>
+        <div>&copy; ${new Date().getFullYear()} ${s.siteTitle || "College Website"}. All Rights Reserved.</div>`;
+    }
+
+    function renderSidebar(sidebar) {
+      if (!sidebar || !sidebar.enabled || !sidebar.widgets?.length) return;
+      document.getElementById("layoutGrid").classList.add("has-sidebar");
+      const col = document.getElementById("sidebarCol");
+      col.style.display = "flex";
+      col.innerHTML = sidebar.widgets.map(w => {
+        let content = "";
+        if (w.type === "link_list") {
+          content = `<ul class="widget-links">${(w.items || []).map(it => {
+            const href = resolveUrl(it.link);
+            return `<li><a href="${href}" ${/^https?:\/\//i.test(href) ? 'target="_blank"' : ''}><i class="fas fa-chevron-right" style="font-size:11px; color:var(--secondary);"></i> ${it.name}</a></li>`;
+          }).join("")}</ul>`;
+        } else if (w.type === "text") {
+          content = `<div>${(w.content || "").replace(/\n/g, "<br>")}</div>`;
+        } else if (w.type === "image" && w.imageUrl) {
+          const img = `<img src="${w.imageUrl}" class="widget-img" alt="${w.title || ''}">`;
+          content = w.link ? `<a href="${resolveUrl(w.link)}" ${/^https?:\/\//i.test(w.link) ? 'target="_blank"' : ''}>${img}</a>` : img;
+        }
+        return `<div class="widget-box">${w.title ? `<div class="widget-header">${w.title}</div>` : ""}<div class="widget-body">${content}</div></div>`;
+      }).join("");
+    }
+
+    function renderPageContent(p, siteTitle) {
+      document.title = `${p.title} | ${siteTitle}`;
+      let html = `<h1 class="page-title">${p.title}</h1><div class="content-area">${p.content || ""}</div>`;
+      const extra = p.extraData || {};
+
+      // 1. Tables
+      if (extra.tables?.length) {
+        extra.tables.forEach(tbl => {
+          if (tbl.title) html += `<h3 style="margin-top:32px; border-left:4px solid var(--secondary); padding-left:10px;">${tbl.title}</h3>`;
+          if (tbl.desc) html += `<p style="color:#64748b; font-size:14px;">${tbl.desc}</p>`;
+          html += `<div class="custom-table-wrap"><table class="custom-table">
+            ${(tbl.data || []).map((row, rIdx) => `<tr>${row.map(c => rIdx === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`).join("")}
+          </table></div>`;
+        });
+      }
+
+      // 2. Important Links / PDFs
+      if (extra.links?.length) {
+        html += `<div style="margin-top:32px;"><h3 style="border-left:4px solid #10b981; padding-left:10px;">${extra.linksTitle || "Important Links"}</h3>
+          <div class="links-grid">${extra.links.map(l => {
+            const isPdf = /\.pdf(\?|$)/i.test(l.url);
+            return `<a href="${l.url}" target="_blank" class="doc-link-card">
+              <i class="fas ${isPdf ? 'fa-file-pdf' : 'fa-external-link-alt'}" style="color:${isPdf ? '#dc2626' : '#10b981'}; font-size:18px;"></i>
+              <span>${l.title}</span>
+            </a>`;
+          }).join("")}</div></div>`;
+      }
+
+      // 3. FAQs
+      if (extra.faqs?.length) {
+        html += `<div style="margin-top:32px;"><h3 style="border-left:4px solid #f59e0b; padding-left:10px;">${extra.faqsTitle || "FAQs"}</h3>
+          ${extra.faqs.map(f => `<details class="faq-item"><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}
+        </div>`;
+      }
+
+      document.getElementById("pageCard").innerHTML = html;
+    }
+  </script>
+</body>
+</html>
