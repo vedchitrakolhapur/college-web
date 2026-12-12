@@ -1,0 +1,54 @@
+{
+  "title": "About",
+  "slug": "about",
+  "content": "<p>Senapati Prataprao Gujar Shikshan Sanstha, Kandewadi, Tal- Gadhinglaj,Dist-Kolhapur is derived from the name of Founder of Hindvi Swaraj Chatrapati Shivaji Maharaj’s army Chief Sarsenapati Prataprao Gujar. Raja Shivchhatrapati college, Mahagaon is institute established by Former Speaker, Maharashtra Legislative Assembly, Late Shri Krishnarao Rakhmajirao Desai alias Babasaheb Kupekar and his younger brother Bapusaheb Desai alias Balasaheb Kupekar dated on 13 dec 1982. He always thought about rural areas students in Gadhingal Ajara, and Changad. Their Thoughts opened the door of education in this rural areas.</p><p><br></p><p><img src=\"https://raw.githubusercontent.com/vedchitrakolhapur/collegewebsite/main/assets/images/2026/9/img_1789296566872.webp\"></p><p><br></p><p>Institute always emphasized on quality, not quantity. In 21st century, the computer age, we believe that our students should go ahead and make their future bright with discipline. We organize seminars, group discussion, visits. We focus on quality, good education as well as organize news paper reading, TV programs, radio listening, using internet etc. We produce student dependent themselves. Our students can take benefit of the college library, study tours, sample papers, case studies to learn, to make reports, improve knowledge. Since last 20 years our college is giving these type of qualities.</p><p><br></p><p>Status, discipline, good thinking are the values maintained in our Institute. Our Institute is one of the best in Gadhinglaj Taluka which gives the quality education in rural area.</p><p><br></p><p>Our institute are running two colleges and one high school namely :</p><ol><li>Raja Shivchhatrapati Arts and Commerce college, Mahagaon Tal-Gadhinglaj</li><li>Mahasal College Mahasal Tal â€“Miraj</li><li>Rajshri Shahu high school,Kandevadi Tal-Gadhinglaj, Dist-Kolhapur</li></ol><p><br></p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Dept",
+        "desc": "",
+        "data": [
+          [
+            "Sr",
+            "Name",
+            "Head"
+          ],
+          [
+            "1",
+            "Arts",
+            "MS Patil"
+          ],
+          [
+            "2",
+            "Science",
+            "RD Desai"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "Important Links",
+    "links": [
+      {
+        "title": "BA 1",
+        "url": "https://youtu.be/5pV3D14y1FQ?si=e8SeLcrzdllb-n_S"
+      },
+      {
+        "title": "BA 2",
+        "url": "https://youtu.be/5pV3D14y1FQ?si=e8SeLcrzdllb-n_S"
+      }
+    ],
+    "faqsTitle": "Accordions",
+    "faqs": [
+      {
+        "q": "Our institute are running two colleges and one high school namely",
+        "a": "The college imparts qualitative service in the academic field and it is committed to social and community development. The college is doing well in co-curricular activities with the active functioning of various committees. We give equal importance to sports and other extra-curricular activities."
+      },
+      {
+        "q": "Since last 20 years our college is giving these type of qualities.",
+        "a": "The college offers 48 subjects and 125 papers in respective disciplines. The medium of instruction is Marathi and English for the faculties of Arts and Commerce. The University specifies the terms and conditions regarding academic matters. The elective options are available in all faculties."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797053399
+}
