@@ -1,1 +1,57 @@
-[]
+[
+  {
+    "slug": "news_20261212_exam",
+    "title": "B.A. & B.Com. Winter Semester Examination Timetable 2026",
+    "date": "2026-12-12",
+    "category": "Notice",
+    "thumbnail": "",
+    "link": "",
+    "pdfUrl": "https://www.unishivaji.ac.in/",
+    "content": "<p>All students of B.A. and B.Com. (Part I, II, and III) are hereby informed that the Winter Semester Examination timetable has been published by Shivaji University, Kolhapur. Students must collect their Hall Tickets from the college office at least 3 days before the exam.</p>",
+    "updated_at": 1797060000
+  },
+  {
+    "slug": "news_20261210_scholarship",
+    "title": "MahaDBT Government Scholarship Form Submission Notice 2026-27",
+    "date": "2026-12-10",
+    "category": "Notice",
+    "thumbnail": "",
+    "link": "https://mahadbt.maharashtra.gov.in/",
+    "pdfUrl": "",
+    "content": "<p>Eligible SC, ST, OBC, VJNT, SBC, and EBC students are instructed to fill out their online MahaDBT scholarship forms before the last date and submit a hard copy along with income certificate and marksheets to the Scholarship Section.</p>",
+    "updated_at": 1797059900
+  },
+  {
+    "slug": "news_20261205_workshop",
+    "title": "One-Day Workshop on NEP 2020 & Career Opportunities in Commerce",
+    "date": "2026-12-05",
+    "category": "Event",
+    "thumbnail": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053525999.webp",
+    "link": "",
+    "pdfUrl": "",
+    "content": "<p>The Commerce Department and IQAC jointly organized a one-day workshop on National Education Policy (NEP 2020) and emerging career avenues in Accounting, Banking, and Digital Entrepreneurship. Over 180 students participated actively.</p>",
+    "updated_at": 1797059800
+  },
+  {
+    "slug": "news_20261128_nss",
+    "title": "NSS Special Winter Camp Registration Open for Volunteers",
+    "date": "2026-11-28",
+    "category": "Event",
+    "thumbnail": "",
+    "link": "",
+    "pdfUrl": "",
+    "content": "<p>Interested NSS volunteers are requested to register their names with the NSS Programme Officer for the upcoming 7-day Special Winter Camp focused on Water Conservation, Tree Plantation, and Rural Health Awareness.</p>",
+    "updated_at": 1797059700
+  },
+  {
+    "slug": "news_20261120_sports",
+    "title": "College Kabaddi Team Wins Inter-Collegiate Zonal Championship",
+    "date": "2026-11-20",
+    "category": "News",
+    "thumbnail": "",
+    "link": "",
+    "pdfUrl": "",
+    "content": "<p>Heartiest congratulations to our college Men's Kabaddi team for winning the Kolhapur Zonal Inter-Collegiate Championship! The Principal and Management felicitated the players and Sports Director.</p>",
+    "updated_at": 1797059600
+  }
+]

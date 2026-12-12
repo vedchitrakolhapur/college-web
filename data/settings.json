@@ -4,16 +4,16 @@
   "logoUrl": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053436697.webp",
   "faviconUrl": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053442849.webp",
   "instituteName": "Sarsenapati Prataprao Gujar Shikshan Sanstha, Kanadewadi",
-  "university": "Shivaji University Kolhapur",
-  "ranking": "NAAC Accredited ‘C’ Grade (1.68 CGPA)",
+  "university": "Shivaji University, Kolhapur",
+  "ranking": "NAAC Accredited 'C' Grade (1.68 CGPA)",
   "phone": "9146564412",
-  "phone2": "9146564412",
+  "phone2": "02327-274012",
   "email": "rsccollegemahagaon@gmail.com",
-  "mapLink": "",
-  "address": "Raja Shiv Chhtrapati College, Mahagaon\nTal.- Gadhinglaj, Dist.- Kolhapur\nMsharadhtra",
-  "fb": "fb.com",
-  "yt": "yt.com",
-  "insta": "",
+  "mapLink": "https://maps.google.com/?q=Raja+Shivchhatrapati+College+Mahagaon+Gadhinglaj",
+  "address": "Raja Shivchhatrapati Arts and Commerce College, Mahagaon,\nTal. Gadhinglaj, Dist. Kolhapur, Maharashtra - 416503",
+  "fb": "https://facebook.com",
+  "yt": "https://youtube.com",
+  "insta": "https://instagram.com",
   "xLink": "",
   "linkedin": "",
   "menus": [
@@ -23,46 +23,150 @@
       "subMenus": []
     },
     {
-      "name": "About",
+      "name": "About Us",
       "slug": "#",
       "subMenus": [
         {
           "name": "About College",
-          "slug": "#"
+          "slug": "about"
         },
         {
           "name": "Vision & Mission",
-          "slug": "#"
+          "slug": "vision-mission"
         },
         {
-          "name": "President’s Message",
-          "slug": "#"
+          "name": "President's Message",
+          "slug": "presidents-message"
         },
         {
-          "name": "Principal’s Desk",
-          "slug": "#"
+          "name": "Principal's Desk",
+          "slug": "principals-desk"
         }
       ]
     },
     {
-      "name": "Contact",
+      "name": "Academics & Admissions",
       "slug": "#",
+      "subMenus": [
+        {
+          "name": "Admission Process",
+          "slug": "admission-process"
+        },
+        {
+          "name": "Bachelor of Arts (B.A.)",
+          "slug": "ba-program"
+        },
+        {
+          "name": "Bachelor of Commerce (B.Com.)",
+          "slug": "bcom-program"
+        },
+        {
+          "name": "Student Learning & Program Outcomes",
+          "slug": "learning-outcomes"
+        }
+      ]
+    },
+    {
+      "name": "Departments",
+      "slug": "#",
+      "subMenus": [
+        {
+          "name": "Arts Department",
+          "slug": "arts-department"
+        },
+        {
+          "name": "Commerce Department",
+          "slug": "commerce-department"
+        },
+        {
+          "name": "Distance Education",
+          "slug": "distance-education"
+        },
+        {
+          "name": "Library",
+          "slug": "library"
+        }
+      ]
+    },
+    {
+      "name": "Activities",
+      "slug": "#",
+      "subMenus": [
+        {
+          "name": "Extra-Curricular Activities",
+          "slug": "extra-curricular"
+        },
+        {
+          "name": "NSS / NCC / Sports",
+          "slug": "nss-ncc-sports"
+        },
+        {
+          "name": "Workshops & Seminars",
+          "slug": "workshops-seminars"
+        },
+        {
+          "name": "Student Achievements",
+          "slug": "student-achievements"
+        }
+      ]
+    },
+    {
+      "name": "IQAC / NAAC",
+      "slug": "#",
+      "subMenus": [
+        {
+          "name": "About IQAC",
+          "slug": "about-iqac"
+        },
+        {
+          "name": "Research & Best Practices",
+          "slug": "research-best-practices"
+        },
+        {
+          "name": "MoUs & Collaborations",
+          "slug": "mous-collaborations"
+        },
+        {
+          "name": "Program Outcomes (PO, PSO & CO)",
+          "slug": "program-outcomes"
+        },
+        {
+          "name": "Student Feedback",
+          "slug": "student-feedback"
+        },
+        {
+          "name": "Annual Reports",
+          "slug": "annual-reports"
+        }
+      ]
+    },
+    {
+      "name": "Contact Us",
+      "slug": "contact-us",
       "subMenus": []
     }
   ],
   "footers": [
     {
-      "name": "Shivaji University",
+      "name": "Shivaji University, Kolhapur",
       "slug": "http://www.unishivaji.ac.in/"
     },
     {
       "name": "UGC India",
-      "slug": "https://ugc.ac.in/"
+      "slug": "https://www.ugc.gov.in/"
     },
     {
-      "name": "ANTI-RAGGING",
-      "slug": "http://www.antiragging.in/"
+      "name": "NAAC Portal",
+      "slug": "http://www.naac.gov.in/"
+    },
+    {
+      "name": "MahaDBT Scholarship",
+      "slug": "https://mahadbt.maharashtra.gov.in/"
+    },
+    {
+      "name": "Anti-Ragging Portal",
+      "slug": "https://www.antiragging.in/"
     }
   ],
-  "updated_at": 1797053447
+  "updated_at": 1797060000
 }

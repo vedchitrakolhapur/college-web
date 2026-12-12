@@ -1,5 +1,73 @@
 {
   "enabled": true,
-  "widgets": [],
-  "updated_at": 1797058724
+  "widgets": [
+    {
+      "type": "link_list",
+      "title": "Quick Links",
+      "items": [
+        {
+          "name": "Admission Process 2026-27",
+          "link": "admission-process"
+        },
+        {
+          "name": "Bachelor of Arts (B.A.)",
+          "link": "ba-program"
+        },
+        {
+          "name": "Bachelor of Commerce (B.Com.)",
+          "link": "bcom-program"
+        },
+        {
+          "name": "College Library",
+          "link": "library"
+        },
+        {
+          "name": "NSS / NCC / Sports",
+          "link": "nss-ncc-sports"
+        },
+        {
+          "name": "Contact Us",
+          "link": "contact-us"
+        }
+      ]
+    },
+    {
+      "type": "link_list",
+      "title": "IQAC & NAAC Corner",
+      "items": [
+        {
+          "name": "About IQAC",
+          "link": "about-iqac"
+        },
+        {
+          "name": "Program Outcomes (PO, PSO, CO)",
+          "link": "program-outcomes"
+        },
+        {
+          "name": "MoUs & Collaborations",
+          "link": "mous-collaborations"
+        },
+        {
+          "name": "Student Feedback",
+          "link": "student-feedback"
+        },
+        {
+          "name": "Annual Reports / AQAR",
+          "link": "annual-reports"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Office Hours & Helpdesk",
+      "content": "Monday to Saturday: 9:30 AM - 5:00 PM\n(Closed on Sundays & Public Holidays)\n\nAdmission Helpline: +91 9146564412\nEmail: rsccollegemahagaon@gmail.com"
+    },
+    {
+      "type": "image",
+      "title": "Admissions Open 2026-27",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053501847.webp",
+      "link": "admission-process"
+    }
+  ],
+  "updated_at": 1797060000
 }

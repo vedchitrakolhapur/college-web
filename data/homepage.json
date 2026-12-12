@@ -2,19 +2,19 @@
   "sliders": [
     {
       "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053501847.webp",
-      "link": ""
+      "link": "about"
     },
     {
       "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053509692.webp",
-      "link": ""
+      "link": "admission-process"
     },
     {
       "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053525999.webp",
-      "link": ""
+      "link": "nss-ncc-sports"
     },
     {
       "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053532415.webp",
-      "link": ""
+      "link": "about-iqac"
     }
   ],
   "stats": {
@@ -25,35 +25,41 @@
       },
       {
         "label": "Students",
-        "num": "1200"
+        "num": "1200+"
       },
       {
         "label": "Faculties",
-        "num": "40"
+        "num": "40+"
+      },
+      {
+        "label": "Library Books",
+        "num": "25,000+"
       }
     ],
-    "desc": "We Welcome you to Raja Shiv Chhtrapati College, Mahagaon that was established in the year 1982 and it is a distinguished degree college affiliated to Shivaji University. Senapati Prataprao Gujar Shikshan Sanstha, Kandewadi, Tal- Gadhinglaj, Dist-Kolhapur is derived from the name of Founder of Hindvi Swaraj Chatrapati Shivaji Maharaj’s army Chief Sarsenapati Prataprao Gujar. Raja Shivchhatrapati college, Mahagaon is institute established by Former Speaker, Maharashtra Legislative Assembly, Late Shri Krishnarao Rakhmajirao Desai alias Babasaheb Kupekar and his younger brother Bapusaheb Desai alias Balasaheb Kupekar dated on 13 dec 1982. He always thought about rural areas students in Gadhingal Ajara, and Changad. Their Thoughts opened the door of education in this rural areas.",
-    "readMore": "https://collegesite.vedchitra.info/about"
+    "desc": "We welcome you to Raja Shivchhatrapati Arts and Commerce College, Mahagaon, established in 1982 and affiliated to Shivaji University, Kolhapur. Run by Sarsenapati Prataprao Gujar Shikshan Sanstha, Kanadewadi, the college was founded by Former Speaker of the Maharashtra Legislative Assembly Late Shri Babasaheb Kupekar and Late Shri Balasaheb Kupekar to bring quality higher education to rural students of Gadhinglaj, Ajara, and Chandgad.",
+    "readMore": "about"
   },
   "leadership": {
     "principal": {
-      "name": "Mr. Principal Name",
-      "msg": "I heartily welcome you at this website of our college",
+      "name": "Dr. Principal Name",
+      "msg": "I heartily welcome you to Raja Shivchhatrapati Arts and Commerce College, Mahagaon. Our mission is to empower rural youth with quality education, discipline, and modern skills.",
       "photo": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053681739.webp"
     },
     "president": {
-      "name": "Mr. President Name",
-      "msg": "It is my privilege to bring warm greetings to you after having assumed",
+      "name": "Hon. President Name",
+      "msg": "It is my privilege to bring warm greetings to all students and parents. We remain committed to the vision of our founders in providing accessible, value-based higher education.",
       "photo": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053687289.webp"
     }
   },
-  "videos": [],
+  "videos": [
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  ],
   "popup": {
     "active": false,
-    "title": "",
-    "desc": "",
-    "image": "",
-    "link": ""
+    "title": "Admissions Open 2026-27 (B.A. & B.Com.)",
+    "desc": "Online & offline admissions for First Year B.A. and B.Com. have started. Visit the college office with required documents.",
+    "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053501847.webp",
+    "link": "admission-process"
   },
-  "updated_at": 1797058641
+  "updated_at": 1797060000
 }

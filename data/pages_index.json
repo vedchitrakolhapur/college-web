@@ -1,7 +1,117 @@
 [
   {
-    "title": "About",
+    "title": "About College",
     "slug": "about",
-    "updated_at": 1797058698
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Vision & Mission",
+    "slug": "vision-mission",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "President's Message",
+    "slug": "presidents-message",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Principal's Desk",
+    "slug": "principals-desk",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Admission Process",
+    "slug": "admission-process",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Bachelor of Arts (B.A.)",
+    "slug": "ba-program",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Bachelor of Commerce (B.Com.)",
+    "slug": "bcom-program",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Student Learning and Program Outcomes",
+    "slug": "learning-outcomes",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Arts Department",
+    "slug": "arts-department",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Commerce Department",
+    "slug": "commerce-department",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Distance Education",
+    "slug": "distance-education",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Library",
+    "slug": "library",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Extra-Curricular Activities",
+    "slug": "extra-curricular",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "NSS / NCC / Sports",
+    "slug": "nss-ncc-sports",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Workshops & Seminars",
+    "slug": "workshops-seminars",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Student Achievements",
+    "slug": "student-achievements",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "About IQAC",
+    "slug": "about-iqac",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Research & Best Practices",
+    "slug": "research-best-practices",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "MoUs & Collaborations",
+    "slug": "mous-collaborations",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Program Outcomes (PO, PSO & CO)",
+    "slug": "program-outcomes",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Student Feedback",
+    "slug": "student-feedback",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Annual Reports",
+    "slug": "annual-reports",
+    "updated_at": 1797060000
+  },
+  {
+    "title": "Contact Us",
+    "slug": "contact-us",
+    "updated_at": 1797060000
   }
 ]
