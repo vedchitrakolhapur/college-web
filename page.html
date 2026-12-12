@@ -83,7 +83,19 @@
     @media (max-width: 768px) {
       .nav-container { justify-content: flex-end; }
       .mobile-menu-btn { display: block; }
-      .nav-list { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--primary); max-height: 75vh; overflow-y: auto; }
+      .nav-list {
+    display: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--primary);
+    max-height: 75vh;
+    overflow-y: auto;
+  }
       .nav-list.active { display: flex; }
       .nav-item > a { border-bottom: 1px solid rgba(255,255,255,0.06); }
       .nav-item:hover .dropdown { display: none; }
