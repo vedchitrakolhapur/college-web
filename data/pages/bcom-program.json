@@ -1,0 +1,47 @@
+{
+  "title": "Bachelor of Commerce (B.Com.)",
+  "slug": "bcom-program",
+  "content": "<p>The <strong>Bachelor of Commerce (B.Com.)</strong> program equips students with practical and theoretical knowledge in Financial Accounting, Business Management, Banking, Taxation, and Entrepreneurship.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Core Subjects in B.Com.",
+        "desc": "Key subjects covered across semesters.",
+        "data": [
+          [
+            "Year",
+            "Key Subjects"
+          ],
+          [
+            "B.Com. Part I",
+            "Financial Accounting, Business Economics, Management Principles, Business Communication"
+          ],
+          [
+            "B.Com. Part II",
+            "Corporate Accounting, Business Statistics, Money & Financial System, Fundamentals of Entrepreneurship"
+          ],
+          [
+            "B.Com. Part III",
+            "Advanced Accountancy, Auditing, Business Regulatory Framework, Modern Management Practices"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "Syllabus & Resources",
+    "links": [
+      {
+        "title": "Shivaji University B.Com. Syllabus",
+        "url": "http://www.unishivaji.ac.in/"
+      }
+    ],
+    "faqsTitle": "B.Com. FAQs",
+    "faqs": [
+      {
+        "q": "What career options are available after B.Com.?",
+        "a": "Graduates can pursue M.Com., MBA, CA/CS, Banking Exams, Tally/GST Accounting, and Corporate Management roles."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Admission Process",
+  "slug": "admission-process",
+  "content": "<p>Admissions to First Year, Second Year, and Third Year of <strong>B.A.</strong> and <strong>B.Com.</strong> are conducted strictly as per the norms of Shivaji University, Kolhapur and the Government of Maharashtra.</p><h3>Steps for Admission</h3><ol><li>Collect the Admission Form & Prospectus from the college office.</li><li>Attach self-attested copies of required documents.</li><li>Get the form verified by the Admission Committee.</li><li>Pay the prescribed fees at the cash counter / online portal to confirm your seat.</li></ol>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Programs & Eligibility",
+        "desc": "Minimum eligibility criteria for undergraduate admissions.",
+        "data": [
+          [
+            "Program",
+            "Duration",
+            "Eligibility",
+            "Intake Capacity"
+          ],
+          [
+            "B.A. (Bachelor of Arts)",
+            "3 Years (NEP 4 Years)",
+            "12th (HSC) Pass from any stream",
+            "360"
+          ],
+          [
+            "B.Com. (Bachelor of Commerce)",
+            "3 Years (NEP 4 Years)",
+            "12th (HSC) Commerce / Equivalent",
+            "240"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "Important Admission Downloads",
+    "links": [
+      {
+        "title": "College Prospectus 2026-27 (Sample)",
+        "url": "https://www.unishivaji.ac.in/"
+      },
+      {
+        "title": "MahaDBT Scholarship Portal",
+        "url": "https://mahadbt.maharashtra.gov.in/"
+      }
+    ],
+    "faqsTitle": "Admission FAQs",
+    "faqs": [
+      {
+        "q": "What documents are required for First Year admission?",
+        "a": "Original 12th Marksheet, Leaving Certificate (LC), 10th Marksheet copy, Caste Certificate (if applicable), Income Certificate, Bank Passbook copy, and 2 Passport size photos."
+      },
+      {
+        "q": "Are government scholarships available?",
+        "a": "Yes, all Government of Maharashtra scholarships (SC/ST/OBC/VJNT/EBC) are available through MahaDBT."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

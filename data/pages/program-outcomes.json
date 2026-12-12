@@ -1,0 +1,42 @@
+{
+  "title": "Program Outcomes (PO, PSO & CO)",
+  "slug": "program-outcomes",
+  "content": "<p>In accordance with NAAC criteria, the college clearly defines and communicates Program Outcomes (POs), Program Specific Outcomes (PSOs), and Course Outcomes (COs) for all B.A. and B.Com. courses.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Program Outcomes Summary",
+        "desc": "Core competencies expected from graduates.",
+        "data": [
+          [
+            "Program",
+            "Key Program Outcomes (POs)"
+          ],
+          [
+            "B.A.",
+            "Critical thinking, effective communication in Marathi/English/Hindi, social awareness, and ethical citizenship."
+          ],
+          [
+            "B.Com.",
+            "Proficiency in accounting, taxation, business law, financial analysis, and entrepreneurial mindset."
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "Download PO, PSO & CO Documents",
+    "links": [
+      {
+        "title": "B.A. Program & Course Outcomes (PDF)",
+        "url": "http://www.unishivaji.ac.in/"
+      },
+      {
+        "title": "B.Com. Program & Course Outcomes (PDF)",
+        "url": "http://www.unishivaji.ac.in/"
+      }
+    ],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

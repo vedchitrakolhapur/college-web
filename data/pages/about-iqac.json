@@ -1,0 +1,54 @@
+{
+  "title": "About IQAC",
+  "slug": "about-iqac",
+  "content": "<p>The <strong>Internal Quality Assurance Cell (IQAC)</strong> was established as a post-accreditation quality sustenance measure as per NAAC guidelines. IQAC works towards continuous improvement in academic and administrative performance of the institution.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "IQAC Composition (Sample)",
+        "desc": "Key members of the Internal Quality Assurance Cell.",
+        "data": [
+          [
+            "Role",
+            "Name / Designation"
+          ],
+          [
+            "Chairperson",
+            "Principal, RSC College Mahagaon"
+          ],
+          [
+            "IQAC Coordinator",
+            "Senior Faculty Member"
+          ],
+          [
+            "Management Representative",
+            "Sanstha Nominee"
+          ],
+          [
+            "Faculty Representatives",
+            "HODs of Arts & Commerce"
+          ],
+          [
+            "Stakeholders",
+            "Alumni, Student & Industry Representatives"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "NAAC & IQAC Documents",
+    "links": [
+      {
+        "title": "IQAC Minutes of Meeting (Sample)",
+        "url": "https://www.naac.gov.in/"
+      },
+      {
+        "title": "Academic Calendar 2026-27",
+        "url": "https://www.unishivaji.ac.in/"
+      }
+    ],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

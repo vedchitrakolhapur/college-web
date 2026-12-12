@@ -1,0 +1,63 @@
+{
+  "title": "Library",
+  "slug": "library",
+  "content": "<p>The <strong>College Central Library</strong> is the intellectual hub of the campus, housing a rich collection of textbooks, reference books, competitive exam guides, Marathi & English literature, journals, and daily newspapers. A spacious reading room is available for both students and faculty.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Library Collection at a Glance (Sample)",
+        "desc": "Resources available for students and researchers.",
+        "data": [
+          [
+            "Resource Category",
+            "Count / Details"
+          ],
+          [
+            "Total Books",
+            "25,000+"
+          ],
+          [
+            "Reference Books",
+            "4,500+"
+          ],
+          [
+            "Journals & Periodicals",
+            "35"
+          ],
+          [
+            "Daily Newspapers",
+            "12 (Marathi & English)"
+          ],
+          [
+            "Reading Room Capacity",
+            "80 Students"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "E-Resources",
+    "links": [
+      {
+        "title": "N-LIST / INFLIBNET Portal",
+        "url": "https://nlist.inflibnet.ac.in/"
+      },
+      {
+        "title": "National Digital Library of India (NDLI)",
+        "url": "https://ndl.iitkgp.ac.in/"
+      }
+    ],
+    "faqsTitle": "Library Rules & FAQs",
+    "faqs": [
+      {
+        "q": "What are the Library timings?",
+        "a": "Monday to Saturday, 8:30 AM to 4:30 PM."
+      },
+      {
+        "q": "How many books can a student borrow?",
+        "a": "Regular students can borrow 2 books at a time for 7 days using their Library Card."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

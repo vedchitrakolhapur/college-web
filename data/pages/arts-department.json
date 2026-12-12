@@ -1,0 +1,63 @@
+{
+  "title": "Arts Department",
+  "slug": "arts-department",
+  "content": "<p>The <strong>Faculty of Arts</strong> is the oldest and largest wing of the college, encompassing Languages (English, Marathi, Hindi) and Social Sciences (History, Economics, Sociology, Political Science). The department regularly conducts literary associations, guest lectures, debate competitions, and study tours.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Arts Department Faculty (Sample)",
+        "desc": "Experienced teaching staff across Arts disciplines.",
+        "data": [
+          [
+            "Department",
+            "Head / Faculty Name",
+            "Qualification",
+            "Designation"
+          ],
+          [
+            "English",
+            "Prof. A. B. Patil",
+            "M.A., SET",
+            "Assistant Professor & HOD"
+          ],
+          [
+            "Marathi",
+            "Dr. S. R. Deshmukh",
+            "M.A., Ph.D.",
+            "Associate Professor & HOD"
+          ],
+          [
+            "History",
+            "Prof. V. K. Jadhav",
+            "M.A., NET",
+            "Assistant Professor & HOD"
+          ],
+          [
+            "Economics",
+            "Dr. M. N. Kulkarni",
+            "M.A., Ph.D.",
+            "Associate Professor & HOD"
+          ],
+          [
+            "Sociology",
+            "Prof. P. S. Shinde",
+            "M.A., SET",
+            "Assistant Professor"
+          ],
+          [
+            "Political Science",
+            "Prof. R. D. Sawant",
+            "M.A., NET",
+            "Assistant Professor"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "",
+    "links": [],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

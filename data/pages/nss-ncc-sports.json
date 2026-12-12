@@ -1,0 +1,41 @@
+{
+  "title": "NSS / NCC / Sports",
+  "slug": "nss-ncc-sports",
+  "content": "<p>Physical fitness, patriotism, and community service are integral to student life at RSC Mahagaon. Our <strong>National Service Scheme (NSS)</strong> unit and <strong>Department of Physical Education & Sports</strong> actively engage students throughout the academic year.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Key Units & Facilities",
+        "desc": "Active student wings on campus.",
+        "data": [
+          [
+            "Wing",
+            "Key Activities",
+            "Officer / In-Charge"
+          ],
+          [
+            "NSS Unit (100 Volunteers)",
+            "Blood Donation, Tree Plantation, Swachh Bharat, 7-Day Winter Camp",
+            "NSS Programme Officer"
+          ],
+          [
+            "Sports & Gymkhana",
+            "Kabaddi, Kho-Kho, Volleyball, Athletics, Cricket, Chess",
+            "Director of Physical Education"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "",
+    "links": [],
+    "faqsTitle": "NSS & Sports FAQs",
+    "faqs": [
+      {
+        "q": "How can I join NSS?",
+        "a": "Students of Part I & II can register at the beginning of the academic year with the NSS Programme Officer."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Distance Education",
+  "slug": "distance-education",
+  "content": "<p>To support working professionals, homemakers, and rural learners who cannot attend regular classes, the college facilitates <strong>Distance Education</strong> programs affiliated with Shivaji University, Kolhapur (CDOE). Contact sessions, study material guidance, and exam support are provided at the centre.</p>",
+  "extraData": {
+    "tables": [],
+    "linksTitle": "Distance Education Links",
+    "links": [
+      {
+        "title": "Shivaji University CDOE Portal",
+        "url": "http://www.unishivaji.ac.in/"
+      }
+    ],
+    "faqsTitle": "Distance Education FAQs",
+    "faqs": [
+      {
+        "q": "Who can enroll in Distance Education?",
+        "a": "Any candidate who has passed 12th (HSC) or equivalent and wishes to pursue B.A. or B.Com. in flexible mode."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

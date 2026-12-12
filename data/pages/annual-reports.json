@@ -1,0 +1,27 @@
+{
+  "title": "Annual Reports",
+  "slug": "annual-reports",
+  "content": "<p>Access our Annual Quality Assurance Reports (AQAR), NAAC SSR documents, and College Annual Reports below. You can upload actual PDF files directly from the Admin Dashboard under Custom Pages -> Important Links.</p>",
+  "extraData": {
+    "tables": [],
+    "linksTitle": "AQAR & Annual Reports (PDF)",
+    "links": [
+      {
+        "title": "AQAR Report 2024-25 (Sample)",
+        "url": "https://www.naac.gov.in/"
+      },
+      {
+        "title": "AQAR Report 2023-24 (Sample)",
+        "url": "https://www.naac.gov.in/"
+      },
+      {
+        "title": "College Annual Report 2025-26",
+        "url": "https://www.naac.gov.in/"
+      }
+    ],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

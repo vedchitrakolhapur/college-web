@@ -1,0 +1,45 @@
+{
+  "title": "Student Achievements",
+  "slug": "student-achievements",
+  "content": "<p>We take immense pride in the academic, cultural, and sporting accomplishments of our students at university, district, and state levels.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Notable Student Achievements (Sample)",
+        "desc": "Merit rankers and sports winners.",
+        "data": [
+          [
+            "Year",
+            "Student / Team Name",
+            "Category",
+            "Achievement"
+          ],
+          [
+            "2026",
+            "College Men's Kabaddi Team",
+            "Sports",
+            "1st Place - Kolhapur Zonal Championship"
+          ],
+          [
+            "2026",
+            "Ku. Snehal Patil (B.Com. III)",
+            "Academics",
+            "College Topper - 88.4%"
+          ],
+          [
+            "2025",
+            "Mr. Rohit Desai (B.A. III)",
+            "Cultural",
+            "2nd Prize - University Youth Festival Elocution"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "",
+    "links": [],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

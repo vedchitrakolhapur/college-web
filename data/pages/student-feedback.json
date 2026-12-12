@@ -1,0 +1,28 @@
+{
+  "title": "Student Feedback",
+  "slug": "student-feedback",
+  "content": "<p>Feedback from students, alumni, teachers, and parents is vital for improving curriculum delivery and campus facilities. The IQAC collects structured feedback every academic year, analyzes the data, and submits an Action Taken Report (ATR).</p>",
+  "extraData": {
+    "tables": [],
+    "linksTitle": "Online Feedback Forms & Reports",
+    "links": [
+      {
+        "title": "Student Satisfaction Survey (SSS) Form",
+        "url": "https://forms.google.com/"
+      },
+      {
+        "title": "Feedback Analysis & Action Taken Report (Sample)",
+        "url": "https://www.naac.gov.in/"
+      }
+    ],
+    "faqsTitle": "Feedback FAQs",
+    "faqs": [
+      {
+        "q": "Is student feedback kept confidential?",
+        "a": "Yes, all student feedback responses are anonymous and used solely for institutional improvement."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

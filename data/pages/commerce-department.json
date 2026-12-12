@@ -1,0 +1,45 @@
+{
+  "title": "Commerce Department",
+  "slug": "commerce-department",
+  "content": "<p>The <strong>Department of Commerce</strong> focuses on bridging academic concepts with real-world business and financial practices. Students receive hands-on exposure to accounting software, GST basics, banking procedures, and industrial visits.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Commerce Department Faculty (Sample)",
+        "desc": "Dedicated faculty for Commerce and Accountancy.",
+        "data": [
+          [
+            "Faculty Name",
+            "Qualification",
+            "Specialization",
+            "Designation"
+          ],
+          [
+            "Dr. R. K. Pawar",
+            "M.Com., Ph.D.",
+            "Advanced Accountancy",
+            "Associate Professor & HOD"
+          ],
+          [
+            "Prof. S. M. Chavan",
+            "M.Com., NET",
+            "Business Management",
+            "Assistant Professor"
+          ],
+          [
+            "Prof. N. P. Joshi",
+            "M.Com., SET",
+            "Banking & Finance",
+            "Assistant Professor"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "",
+    "links": [],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Bachelor of Arts (B.A.)",
+  "slug": "ba-program",
+  "content": "<p>The <strong>Bachelor of Arts (B.A.)</strong> program offers a strong foundation in Humanities, Languages, and Social Sciences under Shivaji University, Kolhapur. The curriculum prepares students for MPSC/UPSC competitive exams, teaching, journalism, social work, and higher studies.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Subjects Offered in B.A.",
+        "desc": "Compulsory and Optional/Special subjects available.",
+        "data": [
+          [
+            "Category",
+            "Subjects Available"
+          ],
+          [
+            "Compulsory",
+            "English, Environmental Studies (Part II)"
+          ],
+          [
+            "Languages",
+            "Marathi, Hindi, English (Special)"
+          ],
+          [
+            "Social Sciences",
+            "History, Economics, Sociology, Political Science"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "Syllabus & University Links",
+    "links": [
+      {
+        "title": "Shivaji University B.A. Syllabus",
+        "url": "http://www.unishivaji.ac.in/"
+      }
+    ],
+    "faqsTitle": "B.A. Program FAQs",
+    "faqs": [
+      {
+        "q": "Can I choose Marathi or English as my special subject in B.A. Part III?",
+        "a": "Yes, students can select their specialization in Part III based on subjects opted in Part I & II."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

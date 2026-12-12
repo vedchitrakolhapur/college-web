@@ -1,0 +1,45 @@
+{
+  "title": "MoUs & Collaborations",
+  "slug": "mous-collaborations",
+  "content": "<p>To enhance academic exchange, skill development, and student internships, the college has signed Memoranda of Understanding (MoUs) with neighboring colleges, local industries, and social organizations.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Active MoUs & Linkages (Sample)",
+        "desc": "Collaborative partnerships for faculty and student benefit.",
+        "data": [
+          [
+            "Sr. No.",
+            "Partner Organization",
+            "Purpose of MoU",
+            "Duration"
+          ],
+          [
+            "1",
+            "Local Co-operative Bank, Gadhinglaj",
+            "Banking Internships & Financial Literacy",
+            "5 Years"
+          ],
+          [
+            "2",
+            "Partner Senior College, Kolhapur",
+            "Faculty Exchange & Research Seminars",
+            "3 Years"
+          ],
+          [
+            "3",
+            "Skill Development Training Centre",
+            "Tally, GST & Digital Skills Certification",
+            "3 Years"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "",
+    "links": [],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

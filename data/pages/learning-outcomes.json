@@ -1,0 +1,41 @@
+{
+  "title": "Student Learning and Program Outcomes",
+  "slug": "learning-outcomes",
+  "content": "<p>Our college follows an Outcome-Based Education (OBE) framework to ensure every graduate acquires subject mastery, analytical thinking, ethical values, and employability skills. Continuous Internal Evaluation (CIE), assignments, seminars, and university examinations are used to measure student learning outcomes.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Key Learning Outcome Indicators",
+        "desc": "Assessment methods used across departments.",
+        "data": [
+          [
+            "Assessment Type",
+            "Purpose",
+            "Frequency"
+          ],
+          [
+            "Unit Tests & Assignments",
+            "Continuous conceptual clarity",
+            "Every Semester"
+          ],
+          [
+            "Student Seminars & Projects",
+            "Presentation & research skills",
+            "Annual / Semester"
+          ],
+          [
+            "University Examinations",
+            "Comprehensive subject mastery",
+            "Semester End"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "",
+    "links": [],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

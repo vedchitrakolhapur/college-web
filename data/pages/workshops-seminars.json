@@ -1,0 +1,45 @@
+{
+  "title": "Workshops & Seminars",
+  "slug": "workshops-seminars",
+  "content": "<p>To keep students and faculty updated with recent trends, the college regularly organizes State/University-level seminars, career guidance workshops, soft-skills training, and competitive exam orientation programs.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "Recent Workshops & Seminars (Sample)",
+        "desc": "Academic events conducted during the year.",
+        "data": [
+          [
+            "Date",
+            "Event Title",
+            "Organizing Department",
+            "Participants"
+          ],
+          [
+            "Dec 2026",
+            "NEP 2020 & Career Opportunities in Commerce",
+            "Commerce & IQAC",
+            "180"
+          ],
+          [
+            "Sep 2026",
+            "MPSC / UPSC Preparation Strategy",
+            "Career Guidance Cell",
+            "145"
+          ],
+          [
+            "Aug 2026",
+            "Cyber Security & Digital Literacy",
+            "Arts & Library",
+            "160"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "",
+    "links": [],
+    "faqsTitle": "",
+    "faqs": []
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

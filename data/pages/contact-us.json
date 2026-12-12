@@ -1,0 +1,51 @@
+{
+  "title": "Contact Us",
+  "slug": "contact-us",
+  "content": "<p>We are happy to assist students, parents, and visitors. Reach out to our college administrative office during working hours for admission inquiries, scholarship assistance, or academic information.</p>",
+  "extraData": {
+    "tables": [
+      {
+        "title": "College Contact Directory",
+        "desc": "Official contact details of Raja Shivchhatrapati Arts and Commerce College, Mahagaon.",
+        "data": [
+          [
+            "Detail",
+            "Information"
+          ],
+          [
+            "College Address",
+            "Raja Shivchhatrapati Arts and Commerce College, Mahagaon, Tal. Gadhinglaj, Dist. Kolhapur, Maharashtra - 416503"
+          ],
+          [
+            "Phone / Helpline",
+            "+91 9146564412 / 02327-274012"
+          ],
+          [
+            "Email Address",
+            "rsccollegemahagaon@gmail.com"
+          ],
+          [
+            "Office Timings",
+            "Monday to Saturday: 9:30 AM to 5:00 PM"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "Location & University",
+    "links": [
+      {
+        "title": "Open College Location on Google Maps",
+        "url": "https://maps.google.com/?q=Raja+Shivchhatrapati+College+Mahagaon+Gadhinglaj"
+      }
+    ],
+    "faqsTitle": "Visitor FAQs",
+    "faqs": [
+      {
+        "q": "How far is the college from Gadhinglaj?",
+        "a": "Mahagaon is conveniently connected by road to Gadhinglaj, Ajara, and Kolhapur with regular ST bus services."
+      }
+    ]
+  },
+  "showSidebar": true,
+  "updated_at": 1797060000
+}

@@ -1,14 +1,63 @@
 {
-  "title": "About",
+  "title": "About College",
   "slug": "about",
-  "content": "<p>Senapati Prataprao Gujar Shikshan Sanstha, Kandewadi, Tal- Gadhinglaj,Dist-Kolhapur is derived from the name of Founder of Hindvi Swaraj Chatrapati Shivaji Maharaj’s army Chief Sarsenapati Prataprao Gujar. Raja Shivchhatrapati college, Mahagaon is institute established by Former Speaker, Maharashtra Legislative Assembly, Late Shri Krishnarao Rakhmajirao Desai alias Babasaheb Kupekar and his younger brother Bapusaheb Desai alias Balasaheb Kupekar dated on 13 dec 1982. He always thought about rural areas students in Gadhingal Ajara, and Changad. Their Thoughts opened the door of education in this rural areas.</p><p><br></p><p><img src=\"https://raw.githubusercontent.com/vedchitrakolhapur/collegewebsite/main/assets/images/2026/9/img_1789296566872.webp\"></p><p><br></p><p>Institute always emphasized on quality, not quantity. In 21st century, the computer age, we believe that our students should go ahead and make their future bright with discipline. We organize seminars, group discussion, visits. We focus on quality, good education as well as organize news paper reading, TV programs, radio listening, using internet etc. We produce student dependent themselves. Our students can take benefit of the college library, study tours, sample papers, case studies to learn, to make reports, improve knowledge. Since last 20 years our college is giving these type of qualities.</p><p><br></p><p>Status, discipline, good thinking are the values maintained in our Institute. Our Institute is one of the best in Gadhinglaj Taluka which gives the quality education in rural area.</p><p><br></p><p>Our institute are running two colleges and one high school namely :</p><ol><li>Raja Shivchhatrapati Arts and Commerce college, Mahagaon Tal-Gadhinglaj</li><li>Mahasal College Mahasal Tal â€“Miraj</li><li>Rajshri Shahu high school,Kandevadi Tal-Gadhinglaj, Dist-Kolhapur</li></ol><p><br></p>",
+  "content": "<p>Sarsenapati Prataprao Gujar Shikshan Sanstha, Kanadewadi, Tal. Gadhinglaj, Dist. Kolhapur is named after the legendary Army Chief of Chhatrapati Shivaji Maharaj, Sarsenapati Prataprao Gujar. Raja Shivchhatrapati Arts and Commerce College, Mahagaon was established on <strong>13 December 1982</strong> by Former Speaker of the Maharashtra Legislative Assembly, Late Shri Krishnarao Rakhmajirao Desai alias Babasaheb Kupekar and his younger brother Late Shri Bapusaheb Desai alias Balasaheb Kupekar.</p><p>With a strong commitment to rural upliftment, the founders opened the doors of higher education for students from Gadhinglaj, Ajara, and Chandgad talukas. The college emphasizes quality, discipline, and holistic development through seminars, group discussions, library resources, and community engagement.</p>",
   "extraData": {
-    "tables": [],
-    "linksTitle": "",
-    "links": [],
-    "faqsTitle": "",
-    "faqs": []
+    "tables": [
+      {
+        "title": "Institutions Run by the Sanstha",
+        "desc": "Educational institutions managed by Sarsenapati Prataprao Gujar Shikshan Sanstha, Kanadewadi.",
+        "data": [
+          [
+            "Sr. No.",
+            "Institution Name",
+            "Location",
+            "Level"
+          ],
+          [
+            "1",
+            "Raja Shivchhatrapati Arts and Commerce College",
+            "Mahagaon, Tal. Gadhinglaj",
+            "Senior College (UG)"
+          ],
+          [
+            "2",
+            "Mahasal College",
+            "Mahasal, Tal. Miraj",
+            "Senior College"
+          ],
+          [
+            "3",
+            "Rajshri Shahu High School",
+            "Kanadewadi, Tal. Gadhinglaj",
+            "Secondary School"
+          ]
+        ]
+      }
+    ],
+    "linksTitle": "Quick Information",
+    "links": [
+      {
+        "title": "View Vision & Mission",
+        "url": "https://collegesite.vedchitra.info/vision-mission"
+      },
+      {
+        "title": "Explore B.A. & B.Com. Admissions",
+        "url": "https://collegesite.vedchitra.info/admission-process"
+      }
+    ],
+    "faqsTitle": "Frequently Asked Questions",
+    "faqs": [
+      {
+        "q": "Which university is the college affiliated to?",
+        "a": "The college is permanently affiliated to Shivaji University, Kolhapur."
+      },
+      {
+        "q": "What is the NAAC accreditation status?",
+        "a": "The college is NAAC Accredited with 'C' Grade (1.68 CGPA)."
+      }
+    ]
   },
   "showSidebar": true,
-  "updated_at": 1797058698
+  "updated_at": 1797060000
 }
