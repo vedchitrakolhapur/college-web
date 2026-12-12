@@ -47,13 +47,17 @@
       "photo": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797053687289.webp"
     }
   },
-  "videos": [],
+  "videos": [
+    "https://youtu.be/5pV3D14y1FQ?si=e8SeLcrzdllb-n_S",
+    "https://youtu.be/5pV3D14y1FQ?si=e8SeLcrzdllb-n_S",
+    "https://youtu.be/5pV3D14y1FQ?si=e8SeLcrzdllb-n_S"
+  ],
   "popup": {
-    "active": false,
-    "title": "",
-    "desc": "",
-    "image": "",
-    "link": ""
+    "active": true,
+    "title": "Admisson 2026",
+    "desc": "The college is located in rural and hilly area of Kolhapur district. The college meets the needs of students belonging to main stream of the society. It has tried to enrich the aspiration of the students belonging to educationally backward region of Kolhapur.",
+    "image": "https://cdn.jsdelivr.net/gh/vedchitrakolhapur/college-web@main/assets/images/2026/12/img_1797057356585.webp",
+    "link": "https://youtu.be/5pV3D14y1FQ?si=e8SeLcrzdllb-n_S"
   },
-  "updated_at": 1797053692
+  "updated_at": 1797057378
 }
